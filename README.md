@@ -2,7 +2,7 @@
 
 A personal, self-hosted web tool for finding US airports with food on the field or a short walk from the ramp, and keeping track of where I've been.
 
-Status: early development. A Django project with a custom user model the data models (airports, places, and my notes, visits and corrections), and the start of the data pipeline (FAA airports and runways, OSM boundaries and ramps); no app features yet. See [Development](#development).
+Status: early development. A Django project with a custom user model the data models (airports, places, and my notes, visits and corrections), and the start of the data pipeline (FAA airports and runways, OSM boundaries and ramps, restaurants from Overture and OSM); no app features yet. See [Development](#development).
 
 ## Why self-hosted works
 
@@ -32,7 +32,7 @@ The reasoning behind long-term decisions is recorded in [docs/decisions/](docs/d
 |---|---|---|
 | Airports, runways, fuel, airline service | FAA NASR (28-day cycle) | Public domain. FAR 139 Class I flags airline airports |
 | Airport boundary, ramp (aprons) | OpenStreetMap, via Overture Maps' base theme ([ADR 0004](docs/decisions/0004-use-overture-for-osm-airport-data.md)) | About 70% of airports have a boundary (3,300 of 4,720); about half of those within 120 nm of KTTA |
-| Restaurants | Overture Maps (main), OpenStreetMap (secondary) | Open licenses; Overture has far more coverage |
+| Restaurants | Overture Maps (main), OpenStreetMap via the Overpass API (secondary, [ADR 0005](docs/decisions/0005-use-overpass-for-osm-restaurants.md)) | Open licenses; Overture has far more coverage |
 | Hours | OpenStreetMap `opening_hours` + my notes | Usually missing (~8% of places) |
 | Pilot knowledge | My notes | "verified", "closed", "crew car", ramp location, visited dates |
 
@@ -97,7 +97,7 @@ uv run python manage.py runserver
 The admin is at <http://localhost:8000/admin/>. To debug the server, run the **Django: runserver** configuration from VS Code's Run and Debug view.
 
 - `src/`: the Django code. `manage.py` is at the root and adds `src/` to the import path.
-- `src/config/`: Django settings and URLs. Settings come from environment variables: `DATABASE_URL` and `DJANGO_DEBUG` (the devcontainer sets both), plus `DJANGO_SECRET_KEY` and `DJANGO_ALLOWED_HOSTS`, which are required when debug is off.
+- `src/config/`: Django settings and URLs. Settings come from environment variables: `DATABASE_URL` and `DJANGO_DEBUG` (the devcontainer sets both), plus `DJANGO_SECRET_KEY` and `DJANGO_ALLOWED_HOSTS`, which are required when debug is off. `OVERPASS_URL` picks another Overpass API instance, and `OVERTURE_MEMORY_LIMIT` (default `3GB`) caps DuckDB's memory when reading Overture.
 - `src/accounts/`: the custom user model (`accounts.User`, set as `AUTH_USER_MODEL`).
 - `src/airports/`: airports and runways from FAA NASR, with OpenStreetMap boundary and ramp geometry.
 - `src/places/`: food places from Overture and OpenStreetMap, each matched to one airport and classified as on-field, walkable or nearby.
@@ -105,5 +105,6 @@ The admin is at <http://localhost:8000/admin/>. To debug the server, run the **D
 - `src/pipeline/`: the data pipeline. `manage.py rebuild` runs its steps in order; `--only STEP` runs one.
   - `faa`: downloads the current FAA NASR cycle and replaces airports and runways with all public-use, open US airports, keeping each airport's row (by FAA site number). `--cycle YYYY-MM-DD` picks another cycle and `--faa-zip PATH` loads a downloaded `*_APT_CSV.zip`.
   - `osm`: sets each airport's boundary (OSM aerodrome polygon) and ramp (aprons inside it) from Overture Maps' base theme, read with DuckDB from Overture's S3 bucket. See [ADR 0004](docs/decisions/0004-use-overture-for-osm-airport-data.md). `--overture-release` picks a release other than the latest. Takes a few minutes. Airports with no boundary use a circle of `ON_FIELD_FALLBACK_M` (setting) around the reference point instead.
+  - `places`: loads food places within `NEARBY_M` (setting) of each airport's on-field area. Overture `food_and_drink` places come from DuckDB; OSM restaurants, cafes, fast food, bars and pubs come from the Overpass API, batched by airport ([ADR 0005](docs/decisions/0005-use-overpass-for-osm-restaurants.md)). Places in both sources are merged (same name within 150 m, or any within 15 m). Overture places with confidence below 0.5 are dropped unless OSM has them too. Each place is assigned to the nearest airport and left unclassified. Rows are updated in place by source ID, and places added by hand are kept. `--overture-release` applies here too. Takes 30–40 minutes, mostly waiting on Overpass, and loads about 100,000 places.
 - Run tests with `uv run pytest`. They use the devcontainer's PostGIS database, where pytest-django creates a separate test database. Tests can't use the network (`src/conftest.py` blocks it), so downloads must be stubbed.
 - Lint and format with `uv run ruff check .` and `uv run ruff format .`.

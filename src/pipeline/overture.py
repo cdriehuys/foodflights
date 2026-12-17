@@ -4,6 +4,7 @@ See https://docs.overturemaps.org/getting-data/
 """
 
 import duckdb
+from django.conf import settings
 
 BUCKET = "s3://overturemaps-us-west-2/release"
 
@@ -24,6 +25,11 @@ def connect():
     con = duckdb.connect()
     con.sql("INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial;")
     con.sql("SET s3_region = 'us-west-2'; SET geometry_always_xy = true;")
+    # DuckDB otherwise takes up to 80% of RAM, and its insertion-order buffers aren't needed
+    con.execute(
+        f"SET memory_limit = '{settings.OVERTURE_MEMORY_LIMIT}';"
+        "SET preserve_insertion_order = false;"
+    )
     return con
 
 

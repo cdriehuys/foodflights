@@ -147,6 +147,15 @@ STATIC_URL = "static/"
 # point as on the field.
 ON_FIELD_FALLBACK_M = 500
 
+# Places farther than this many metres from an airport's on-field area aren't imported.
+NEARBY_M = 1500
+
+# Memory DuckDB may use when reading Overture, e.g. "3GB".
+OVERTURE_MEMORY_LIMIT = os.environ.get("OVERTURE_MEMORY_LIMIT", "3GB")
+
+# Overpass API endpoint for OpenStreetMap food places (ADR 0005).
+OVERPASS_URL = os.environ.get("OVERPASS_URL", "https://overpass-api.de/api/interpreter")
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration

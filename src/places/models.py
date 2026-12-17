@@ -46,7 +46,12 @@ class Place(models.Model):
     airport = models.ForeignKey(
         "airports.Airport", on_delete=models.CASCADE, related_name="places"
     )
-    classification = models.CharField(max_length=16, choices=Classification)
+    classification = models.CharField(
+        max_length=16,
+        choices=Classification,
+        blank=True,
+        help_text="Blank until the pipeline has classified the place.",
+    )
     ramp_distance_m = models.PositiveIntegerField(
         null=True,
         blank=True,

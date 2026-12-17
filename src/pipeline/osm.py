@@ -16,6 +16,7 @@ from airports.geometry import local_srs, to_local
 from airports.models import Airport
 
 from . import overture
+from .progress import Reporter
 
 # Overture infrastructure classes (subtype "airport") for aeroway=aerodrome
 AERODROME_CLASSES = (
@@ -31,6 +32,7 @@ AERODROME_CLASSES = (
 ID_TAGS = ("faa", "icao", "faa_lid", "ref")
 NEAR_M = 2500
 CELL_DEG = 0.1
+FETCH_ROWS = 1000
 
 
 @dataclass
@@ -57,25 +59,31 @@ def osm_id(record_id):
     return f"{kind}/{record_id[1:].split('@')[0]}"
 
 
-def fetch_aeroways(con, release):
+def fetch_aeroways(con, release, progress=None):
     """US aerodrome and apron polygons from an Overture release."""
+    progress = progress or Reporter()
     classes = ", ".join(f"'{c}'" for c in (*AERODROME_CLASSES, "apron"))
-    rows = con.sql(f"""
+    cursor = con.execute(f"""
         SELECT class, sources[1].record_id, source_tags, ST_AsWKB(geometry)
         FROM read_parquet('{overture.path(release, "base", "infrastructure")}')
         WHERE subtype = 'airport' AND class IN ({classes})
           AND ST_GeometryType(geometry) IN ('POLYGON', 'MULTIPOLYGON')
           AND ({overture.us_bbox_filter()})
-    """).fetchall()
-    return [
-        Aeroway(
-            osm_id=osm_id(record_id),
-            kind="apron" if cls == "apron" else "aerodrome",
-            tags=dict(tags or {}),
-            geometry=_clean(GEOSGeometry(memoryview(bytes(wkb)), srid=4326)),
+    """)
+    stage = progress.stage("OSM: Overture", unit="aeroways read", every=FETCH_ROWS)
+    aeroways = []
+    while rows := cursor.fetchmany(FETCH_ROWS):
+        aeroways.extend(
+            Aeroway(
+                osm_id=osm_id(record_id),
+                kind="apron" if cls == "apron" else "aerodrome",
+                tags=dict(tags or {}),
+                geometry=_clean(GEOSGeometry(memoryview(bytes(wkb)), srid=4326)),
+            )
+            for cls, record_id, tags, wkb in rows
         )
-        for cls, record_id, tags, wkb in rows
-    ]
+        stage.advance(len(rows))
+    return aeroways
 
 
 def _clean(geom):
@@ -136,7 +144,7 @@ def _airport_idents(airport):
     return {airport.ident, f"K{airport.ident}", f"P{airport.ident}"}
 
 
-def match_boundaries(airports, aerodromes):
+def match_boundaries(airports, aerodromes, progress=None):
     """Map each airport's site number to its aerodrome, where one matches.
 
     In order: an aerodrome tagged with the airport's identifier; one containing the
@@ -148,9 +156,14 @@ def match_boundaries(airports, aerodromes):
         for ident in aerodrome.idents:
             by_ident[ident].append(aerodrome)
     index = GridIndex(aerodromes)
+    progress = progress or Reporter()
+    stage = progress.stage(
+        "OSM: matching boundaries", total=len(airports), unit="airports"
+    )
 
     matches = {}
     for airport in airports:
+        stage.advance()
         idents = _airport_idents(airport)
         point = airport.location
         tagged = [a for ident in idents for a in by_ident.get(ident, ())]
@@ -204,21 +217,23 @@ class LoadResult:
     with_ramp: int
 
 
-def load(release=None, con=None):
+def load(release=None, con=None, progress=None):
     """Set every airport's boundary and ramp from an Overture release (default: the
     latest), clearing them where OSM no longer has one."""
+    progress = progress or Reporter()
     con = con or overture.connect()
     release = release or overture.latest_release(con)
-    aeroways = fetch_aeroways(con, release)
-    return apply(aeroways, release)
+    progress.say(f"OSM: reading aerodromes and aprons from Overture {release}")
+    aeroways = fetch_aeroways(con, release, progress)
+    return apply(aeroways, release, progress)
 
 
 @transaction.atomic
-def apply(aeroways, release=""):
+def apply(aeroways, release="", progress=None):
     aerodromes = [a for a in aeroways if a.kind == "aerodrome"]
     apron_index = GridIndex([a for a in aeroways if a.kind == "apron"])
     airports = list(Airport.objects.only("site_no", "ident", "location"))
-    matches = match_boundaries(airports, aerodromes)
+    matches = match_boundaries(airports, aerodromes, progress)
 
     for airport in airports:
         match = matches.get(airport.site_no)

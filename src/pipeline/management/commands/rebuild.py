@@ -3,9 +3,10 @@ import tempfile
 
 from django.core.management.base import BaseCommand, CommandError
 
-from pipeline import faa, osm
+from pipeline import faa, osm, places
+from pipeline.progress import Reporter
 
-STEPS = ("faa", "osm")
+STEPS = ("faa", "osm", "places")
 
 
 class Command(BaseCommand):
@@ -38,11 +39,19 @@ class Command(BaseCommand):
         overture_release=None,
         **options,
     ):
+        self.progress = Reporter(self.write_progress)
         steps = (only,) if only else STEPS
         if "faa" in steps:
             self.import_faa(cycle, faa_zip)
         if "osm" in steps:
             self.import_osm(overture_release)
+        if "places" in steps:
+            self.import_places(overture_release)
+
+    def write_progress(self, line):
+        # Flushed so progress shows up when output goes to a log rather than a terminal
+        self.stdout.write(line)
+        self.stdout.flush()
 
     def import_faa(self, cycle, zip_path):
         if zip_path:
@@ -66,11 +75,26 @@ class Command(BaseCommand):
         )
 
     def import_osm(self, release):
-        self.stdout.write("OSM: reading airport boundaries and aprons from Overture")
-        result = osm.load(release)
+        result = osm.load(release, progress=self.progress)
         self.stdout.write(
             self.style.SUCCESS(
                 f"OSM ({result.release}): {result.with_boundary} of {result.airports} "
                 f"airports have a boundary, {result.with_ramp} a ramp"
+            )
+        )
+
+    def import_places(self, release):
+        try:
+            result = places.load(release, progress=self.progress)
+        except places.OverpassError as e:
+            raise CommandError(f"Couldn't read OSM places: {e}") from e
+        self.stdout.write(
+            self.style.SUCCESS(
+                f"Places ({result.release}): {result.places:,} near airports "
+                f"({result.created:,} added, {result.updated:,} updated, "
+                f"{result.deleted:,} removed). Read {result.overture:,} from Overture and "
+                f"{result.osm:,} from OSM; {result.merged:,} in both; dropped "
+                f"{result.dropped_low_confidence:,} low-confidence and "
+                f"{result.out_of_range:,} out of range"
             )
         )
