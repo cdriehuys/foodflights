@@ -10,6 +10,8 @@ The airport and restaurant data are both open and downloadable, and their licens
 
 ## Decisions
 
+The reasoning behind long-term decisions is recorded in [docs/decisions/](docs/decisions/README.md).
+
 | Topic | Decision |
 |---|---|
 | Users | Just me. No accounts or login system |
