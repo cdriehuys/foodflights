@@ -1,6 +1,7 @@
 from django.contrib import admin
-from django.contrib.gis.admin import GISModelAdmin
 from django.db.models import Q
+
+from airports.admin import MapAdmin
 
 from .models import AddedPlace, AirportNote, PlaceCorrection, PlaceNote, RampMark, Visit
 
@@ -82,7 +83,7 @@ class PlaceCorrectionAdmin(PlaceReferenceAdmin):
 
 
 @admin.register(AddedPlace)
-class AddedPlaceAdmin(GISModelAdmin):
+class AddedPlaceAdmin(MapAdmin):
     list_display = ("name", "airport", "classification", "category", "needs_review")
     readonly_fields = ("place",)
 
@@ -95,7 +96,7 @@ class AddedPlaceAdmin(GISModelAdmin):
 
 
 @admin.register(RampMark)
-class RampMarkAdmin(GISModelAdmin):
+class RampMarkAdmin(MapAdmin):
     list_display = ("airport", "updated_at")
     search_fields = ("airport__ident",)
     autocomplete_fields = ("airport",)

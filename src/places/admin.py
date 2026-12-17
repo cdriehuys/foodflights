@@ -1,11 +1,12 @@
 from django.contrib import admin
-from django.contrib.gis.admin import GISModelAdmin
+
+from airports.admin import MapAdmin
 
 from .models import Place
 
 
 @admin.register(Place)
-class PlaceAdmin(GISModelAdmin):
+class PlaceAdmin(MapAdmin):
     list_display = (
         "name",
         "airport",
