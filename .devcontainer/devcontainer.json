@@ -1,6 +1,9 @@
 {
   "name": "foodflights",
-  "build": { "dockerfile": "Dockerfile" },
+  // The app container plus a PostGIS database (see compose.yaml)
+  "dockerComposeFile": "compose.yaml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/foodflights",
   "remoteUser": "vscode",
 
   "features": {
@@ -9,13 +12,6 @@
     "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
     "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
   },
-
-  // Named volumes survive container rebuilds
-  "mounts": [
-    "source=foodflights-gh-config,target=/home/vscode/.config/gh,type=volume",
-    "source=foodflights-claude,target=/home/vscode/.claude,type=volume",
-    "source=foodflights-uv-cache,target=/home/vscode/.cache/uv,type=volume"
-  ],
 
   "containerEnv": {
     // Keeps Claude's config file (.claude.json) inside the persisted directory, not loose in $HOME
@@ -34,7 +30,9 @@
         "anthropic.claude-code"
       ],
       "settings": {
-        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python"
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
+        // The Django project and apps live in src/
+        "python.analysis.extraPaths": ["src"]
       }
     }
   }

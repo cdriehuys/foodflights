@@ -2,7 +2,7 @@
 
 A personal, self-hosted web tool for finding US airports with food on the field or a short walk from the ramp, and keeping track of where I've been.
 
-Status: concept and data experiment only. No app code or frameworks chosen yet.
+Status: early development. A Django project scaffold with a custom user model; no app features yet. See [Development](#development).
 
 ## Why self-hosted works
 
@@ -14,7 +14,7 @@ The reasoning behind long-term decisions is recorded in [docs/decisions/](docs/d
 
 | Topic | Decision |
 |---|---|
-| Users | Just me. No accounts or login system |
+| Users | Just me. A single login for the Django admin; no sign-up or multi-user features |
 | Geography | US only |
 | Home base | KTTA (Raleigh Exec Jetport, Sanford NC) |
 | Default range | ~100 nm |
@@ -72,14 +72,32 @@ See [experiments/data-quality/](experiments/data-quality/README.md) for method, 
   - reclassifying a place (walkable ↔ on-field) is a one-tap edit
   - marking an airport's ramp once reclassifies all of its places
 - **Hosting:** the only requirement is a container image.
-- **Stack (recommended, not yet confirmed): Python + Django**, for both the pipeline and the app:
+- **Stack: Python + Django**, for both the pipeline and the app:
   - The pipeline is the hardest part, and it's geodata work (DuckDB on Overture's files, polygon tests, matching places). Python's tools for that are the most mature, and the experiment already works in Python.
   - The Django admin is close to a free corrections interface for editing places, notes and visits.
   - Go's advantages (one binary, concurrency) matter little for a one-user app, and DuckDB from Go needs C bindings, which undercuts the single static binary.
   - One image serves both roles: the web app, and the pipeline as a management command run by a scheduled Kubernetes job.
+- **Database: PostgreSQL with PostGIS**, through GeoDjango, so the app can run spatial queries itself (radius from home, place inside an airport boundary, reclassifying when a ramp is marked). See [ADR 0002](docs/decisions/0002-use-postgresql-with-postgis.md).
 
 ## Next steps
 
 - Sketch the data model: airports, places, classifications, edits, notes, visits
 - Turn the experiment into the pipeline command
 - Build the mobile-friendly map/list front end with offline support
+
+## Development
+
+Open the repo in its devcontainer. It runs two containers: the app container with Python (via uv) and the GDAL/GEOS/PROJ libraries, and a `db` container running PostgreSQL with PostGIS. `uv sync` runs when the container is created.
+
+```sh
+uv run python manage.py migrate
+uv run python manage.py createsuperuser
+uv run python manage.py runserver
+```
+
+The admin is at <http://localhost:8000/admin/>.
+
+- `src/`: the Django code. `manage.py` is at the root and adds `src/` to the import path.
+- `src/config/`: Django settings and URLs. Settings come from environment variables: `DATABASE_URL` and `DJANGO_DEBUG` (the devcontainer sets both), plus `DJANGO_SECRET_KEY` and `DJANGO_ALLOWED_HOSTS`, which are required when debug is off.
+- `src/accounts/`: the custom user model (`accounts.User`, set as `AUTH_USER_MODEL`).
+- Lint and format with `uv run ruff check .` and `uv run ruff format .`.

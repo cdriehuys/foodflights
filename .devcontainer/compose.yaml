@@ -1,0 +1,45 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ..:/workspaces/foodflights:cached
+      # gh and Claude logins, Claude's memory, and the uv cache survive container rebuilds
+      - gh-config:/home/vscode/.config/gh
+      - claude:/home/vscode/.claude
+      - uv-cache:/home/vscode/.cache/uv
+    environment:
+      DATABASE_URL: postgis://foodflights:foodflights@db:5432/foodflights
+      DJANGO_DEBUG: "true"
+    # Keeps the container running for VS Code to attach to
+    command: sleep infinity
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgis/postgis:18-3.7
+    environment:
+      POSTGRES_USER: foodflights
+      POSTGRES_PASSWORD: foodflights
+      POSTGRES_DB: foodflights
+    volumes:
+      # PostgreSQL 18 images keep their data under /var/lib/postgresql/18/
+      - foodflights-db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U foodflights -d foodflights"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+# Explicit names keep compose from prefixing them with the project name
+volumes:
+  foodflights-db:
+    name: foodflights-db
+  gh-config:
+    name: foodflights-gh-config
+  claude:
+    name: foodflights-claude
+  uv-cache:
+    name: foodflights-uv-cache

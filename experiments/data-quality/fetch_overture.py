@@ -2,6 +2,7 @@
 
 Usage: python fetch_overture.py RELEASE OUT_CSV   (e.g. 2026-12-16.0 data/overture_food.csv)
 """
+
 import sys
 
 import duckdb

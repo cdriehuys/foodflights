@@ -45,7 +45,11 @@ def load_faa(data_dir):
     base = {}
     with open(f"{data_dir}/faa/x/APT_BASE.csv", encoding="latin-1") as f:
         for r in csv.DictReader(f):
-            if r["SITE_TYPE_CODE"] == "A" and r["FACILITY_USE_CODE"] == "PU" and r["ARPT_STATUS"] == "O":
+            if (
+                r["SITE_TYPE_CODE"] == "A"
+                and r["FACILITY_USE_CODE"] == "PU"
+                and r["ARPT_STATUS"] == "O"
+            ):
                 base[r["SITE_NO"]] = {
                     "id": r["ARPT_ID"],
                     "name": r["ARPT_NAME"].title(),
@@ -85,7 +89,9 @@ def osm_polygon(el):
         lines = [
             LineString([(g["lon"], g["lat"]) for g in m["geometry"]])
             for m in el.get("members", [])
-            if m.get("type") == "way" and m.get("role") in ("outer", "") and len(m.get("geometry", [])) >= 2
+            if m.get("type") == "way"
+            and m.get("role") in ("outer", "")
+            and len(m.get("geometry", [])) >= 2
         ]
         polys = list(polygonize(linemerge(lines))) if lines else []
         return unary_union(polys) if polys else None
@@ -121,15 +127,17 @@ def load_osm(data_dir):
         elif t.get("aeroway") in ("apron", "terminal"):
             ramps.append({"kind": t["aeroway"], "lat": pt[0], "lon": pt[1]})
         elif t.get("amenity") in FOOD_OSM:
-            food.append({
-                "source": "osm",
-                "name": t.get("name", "(unnamed)"),
-                "category": t["amenity"],
-                "lat": pt[0],
-                "lon": pt[1],
-                "hours": t.get("opening_hours", ""),
-                "confidence": "",
-            })
+            food.append(
+                {
+                    "source": "osm",
+                    "name": t.get("name", "(unnamed)"),
+                    "category": t["amenity"],
+                    "lat": pt[0],
+                    "lon": pt[1],
+                    "hours": t.get("opening_hours", ""),
+                    "confidence": "",
+                }
+            )
     return aerodromes, ramps, food
 
 
@@ -139,15 +147,17 @@ def load_overture(data_dir):
         for r in csv.DictReader(f):
             if r["operating_status"] and r["operating_status"] != "open":
                 continue
-            out.append({
-                "source": "overture",
-                "name": r["name"] or "(unnamed)",
-                "category": r["basic_category"],
-                "lat": float(r["lat"]),
-                "lon": float(r["lon"]),
-                "hours": "",
-                "confidence": float(r["confidence"] or 0),
-            })
+            out.append(
+                {
+                    "source": "overture",
+                    "name": r["name"] or "(unnamed)",
+                    "category": r["basic_category"],
+                    "lat": float(r["lat"]),
+                    "lon": float(r["lon"]),
+                    "hours": "",
+                    "confidence": float(r["confidence"] or 0),
+                }
+            )
     return out
 
 
@@ -169,7 +179,11 @@ def norm(name):
 
 def classify(apt, osm_aero, ramps, places):
     poly = osm_aero["poly"] if osm_aero else None
-    ramp_pts = [(r["lat"], r["lon"]) for r in ramps if poly is not None and poly.contains(Point(r["lon"], r["lat"]))]
+    ramp_pts = [
+        (r["lat"], r["lon"])
+        for r in ramps
+        if poly is not None and poly.contains(Point(r["lon"], r["lat"]))
+    ]
     ramp_source = "apron/terminal" if ramp_pts else "airport reference point"
     if not ramp_pts:
         ramp_pts = [(apt["lat"], apt["lon"])]
@@ -195,10 +209,16 @@ def classify(apt, osm_aero, ramps, places):
     merged = []
     for h in sorted(hits, key=lambda h: h["source"] != "osm"):
         dup = next(
-            (m for m in merged
-             if (norm(m["name"]) and norm(m["name"]) == norm(h["name"])
-                 and meters_between(m["lat"], m["lon"], h["lat"], h["lon"]) < DEDUPE_M)
-             or meters_between(m["lat"], m["lon"], h["lat"], h["lon"]) < 15),
+            (
+                m
+                for m in merged
+                if (
+                    norm(m["name"])
+                    and norm(m["name"]) == norm(h["name"])
+                    and meters_between(m["lat"], m["lon"], h["lat"], h["lon"]) < DEDUPE_M
+                )
+                or meters_between(m["lat"], m["lon"], h["lat"], h["lon"]) < 15
+            ),
             None,
         )
         if dup:
@@ -219,51 +239,100 @@ def main(data_dir, out_dir):
     for apt in airports:
         aero = match_aerodrome(apt, aerodromes)
         hits, ramp_source = classify(apt, aero, ramps, places)
-        good = [h for h in hits
-                if "osm" in h["sources"] or (h["confidence"] or 0) >= OVERTURE_MIN_CONFIDENCE]
+        good = [
+            h
+            for h in hits
+            if "osm" in h["sources"] or (h["confidence"] or 0) >= OVERTURE_MIN_CONFIDENCE
+        ]
         counts = defaultdict(int)
         for h in good:
             counts[h["class"]] += 1
-        summary.append({
-            **apt,
-            "osm_boundary": bool(aero and aero["poly"] is not None),
-            "ramp_source": ramp_source,
-            "on_field": counts["on-field"],
-            "walkable": counts["walkable"],
-            "nearby": counts["nearby"],
-            "low_conf_dropped": len(hits) - len(good),
-        })
+        summary.append(
+            {
+                **apt,
+                "osm_boundary": bool(aero and aero["poly"] is not None),
+                "ramp_source": ramp_source,
+                "on_field": counts["on-field"],
+                "walkable": counts["walkable"],
+                "nearby": counts["nearby"],
+                "low_conf_dropped": len(hits) - len(good),
+            }
+        )
         for h in sorted(hits, key=lambda h: (order[h["class"]], h["ramp_m"])):
-            rows.append({
-                "airport": apt["id"],
-                "class": h["class"],
-                "name": h["name"],
-                "category": h["category"],
-                "ramp_m": h["ramp_m"],
-                "sources": "+".join(sorted(h["sources"])),
-                "overture_confidence": h["confidence"],
-                "osm_hours": h["hours"],
-                "kept": h in good,
-                "lat": round(h["lat"], 6),
-                "lon": round(h["lon"], 6),
-            })
+            rows.append(
+                {
+                    "airport": apt["id"],
+                    "class": h["class"],
+                    "name": h["name"],
+                    "category": h["category"],
+                    "ramp_m": h["ramp_m"],
+                    "sources": "+".join(sorted(h["sources"])),
+                    "overture_confidence": h["confidence"],
+                    "osm_hours": h["hours"],
+                    "kept": h in good,
+                    "lat": round(h["lat"], 6),
+                    "lon": round(h["lon"], 6),
+                }
+            )
 
     with open(f"{out_dir}/places.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
     with open(f"{out_dir}/airports.csv", "w", newline="") as f:
-        keys = ["id", "name", "city", "state", "dist_nm", "longest_ft", "fuel", "meets_defaults",
-                "airline_airport", "osm_boundary", "ramp_source", "on_field", "walkable", "nearby", "low_conf_dropped"]
+        keys = [
+            "id",
+            "name",
+            "city",
+            "state",
+            "dist_nm",
+            "longest_ft",
+            "fuel",
+            "meets_defaults",
+            "airline_airport",
+            "osm_boundary",
+            "ramp_source",
+            "on_field",
+            "walkable",
+            "nearby",
+            "low_conf_dropped",
+        ]
         w = csv.DictWriter(f, fieldnames=keys, extrasaction="ignore")
         w.writeheader()
         for s in summary:
             w.writerow({**s, "dist_nm": round(s["dist_nm"], 1)})
     with open(f"{out_dir}/map-data.js", "w") as f:
-        f.write("window.AIRPORTS = " + json.dumps(
-            [{k: s[k] for k in ("id", "name", "lat", "lon", "dist_nm", "longest_ft", "fuel",
-                                 "meets_defaults", "airline_airport", "on_field", "walkable", "nearby")} for s in summary]) + ";\n")
-        f.write("window.PLACES = " + json.dumps([r for r in rows if r["kept"] and r["class"] != "nearby"]) + ";\n")
+        f.write(
+            "window.AIRPORTS = "
+            + json.dumps(
+                [
+                    {
+                        k: s[k]
+                        for k in (
+                            "id",
+                            "name",
+                            "lat",
+                            "lon",
+                            "dist_nm",
+                            "longest_ft",
+                            "fuel",
+                            "meets_defaults",
+                            "airline_airport",
+                            "on_field",
+                            "walkable",
+                            "nearby",
+                        )
+                    }
+                    for s in summary
+                ]
+            )
+            + ";\n"
+        )
+        f.write(
+            "window.PLACES = "
+            + json.dumps([r for r in rows if r["kept"] and r["class"] != "nearby"])
+            + ";\n"
+        )
     print(f"{len(summary)} airports, {len(rows)} place matches -> {out_dir}")
 
 
