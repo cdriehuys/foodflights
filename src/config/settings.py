@@ -150,6 +150,10 @@ ON_FIELD_FALLBACK_M = 500
 # Places farther than this many metres from an airport's on-field area aren't imported.
 NEARBY_M = 1500
 
+# Places off the field but within this many metres of the ramp (or, with no ramp, the
+# reference point) are walkable.
+WALKABLE_M = 800
+
 # Memory DuckDB may use when reading Overture, e.g. "3GB".
 OVERTURE_MEMORY_LIMIT = os.environ.get("OVERTURE_MEMORY_LIMIT", "3GB")
 

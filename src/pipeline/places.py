@@ -6,7 +6,7 @@ bars and pubs come from the Overpass API, since Overture doesn't republish OSM p
 below OVERTURE_MIN_CONFIDENCE are dropped unless OSM has them too.
 
 Each place is assigned to the nearest airport whose on-field area is within NEARBY_M.
-Classifying it relative to that airport is a later step; until then it is blank.
+The classify step then classifies it relative to that airport; until then it is blank.
 """
 
 import json

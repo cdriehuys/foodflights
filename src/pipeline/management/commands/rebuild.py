@@ -3,10 +3,10 @@ import tempfile
 
 from django.core.management.base import BaseCommand, CommandError
 
-from pipeline import faa, osm, places
+from pipeline import classify, faa, osm, places
 from pipeline.progress import Reporter
 
-STEPS = ("faa", "osm", "places")
+STEPS = ("faa", "osm", "places", "classify")
 
 
 class Command(BaseCommand):
@@ -47,6 +47,8 @@ class Command(BaseCommand):
             self.import_osm(overture_release)
         if "places" in steps:
             self.import_places(overture_release)
+        if "classify" in steps:
+            self.classify_places()
 
     def write_progress(self, line):
         # Flushed so progress shows up when output goes to a log rather than a terminal
@@ -96,5 +98,15 @@ class Command(BaseCommand):
                 f"{result.osm:,} from OSM; {result.merged:,} in both; dropped "
                 f"{result.dropped_low_confidence:,} low-confidence and "
                 f"{result.out_of_range:,} out of range"
+            )
+        )
+
+    def classify_places(self):
+        result = classify.classify(progress=self.progress)
+        self.stdout.write(
+            self.style.SUCCESS(
+                f"Classify: {result.on_field:,} on-field, {result.walkable:,} walkable, "
+                f"{result.nearby:,} nearby; {result.at_airline_airports:,} on-field or "
+                "walkable at airline airports"
             )
         )

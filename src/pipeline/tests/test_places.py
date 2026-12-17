@@ -1,31 +1,19 @@
 import io
 import json
-import math
 import urllib.error
 
 import pytest
-from django.contrib.gis.geos import MultiPolygon, Point, Polygon
+from django.contrib.gis.geos import MultiPolygon, Polygon
 from django.core.management import CommandError, call_command
 
-from airports.models import Airport
 from personal.models import PlaceNote
 from pipeline import places
 from pipeline.places import Candidate
 from pipeline.progress import Reporter
+from pipeline.tests.geo import TTA, airport, at
 from places.models import Place
 
-TTA = Point(-79.1013, 35.5824, srid=4326)
-# ~0.001° is ~90-110 m here
 QUIET = Reporter()
-
-
-def at(dx_m=0, dy_m=0, origin=TTA):
-    """A point dx_m east and dy_m north of `origin`."""
-    return Point(
-        origin.x + dx_m / (111_320 * math.cos(math.radians(origin.y))),
-        origin.y + dy_m / 111_320,
-        srid=4326,
-    )
 
 
 def ov(name, location, id_="ov1", confidence=0.9, category="restaurant"):
@@ -48,19 +36,6 @@ def osm(name, location, id_="node/1", amenity="restaurant", hours=""):
         is_fast_food=amenity == "fast_food",
         opening_hours=hours,
     )
-
-
-def airport(ident="TTA", location=TTA, boundary=None, save=False):
-    a = Airport(
-        site_no=f"site-{ident}",
-        ident=ident,
-        name=ident,
-        location=location,
-        boundary=boundary,
-    )
-    if save:
-        a.save()
-    return a
 
 
 # Overpass
