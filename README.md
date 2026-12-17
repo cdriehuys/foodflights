@@ -81,9 +81,7 @@ See [experiments/data-quality/](experiments/data-quality/README.md) for method, 
 
 ## Next steps
 
-- Sketch the data model: airports, places, classifications, edits, notes, visits
-- Turn the experiment into the pipeline command
-- Build the mobile-friendly map/list front end with offline support
+Planned work is tracked in [GitHub issues](https://github.com/cdriehuys/foodflights/issues).
 
 ## Development
 
