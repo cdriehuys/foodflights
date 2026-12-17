@@ -141,6 +141,13 @@ USE_TZ = True
 STATIC_URL = "static/"
 
 
+# Data pipeline
+
+# Airports with no OSM boundary count places within this many metres of the FAA reference
+# point as on the field.
+ON_FIELD_FALLBACK_M = 500
+
+
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 

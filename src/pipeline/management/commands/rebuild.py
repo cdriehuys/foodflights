@@ -3,9 +3,9 @@ import tempfile
 
 from django.core.management.base import BaseCommand, CommandError
 
-from pipeline import faa
+from pipeline import faa, osm
 
-STEPS = ("faa",)
+STEPS = ("faa", "osm")
 
 
 class Command(BaseCommand):
@@ -24,11 +24,25 @@ class Command(BaseCommand):
             "--faa-zip",
             help="A downloaded NASR airport zip (*_APT_CSV.zip) to use instead.",
         )
+        parser.add_argument(
+            "--overture-release",
+            help="Overture Maps release, e.g. 2026-12-16.0. Default: the latest.",
+        )
 
-    def handle(self, *args, only=None, cycle=None, faa_zip=None, **options):
+    def handle(
+        self,
+        *args,
+        only=None,
+        cycle=None,
+        faa_zip=None,
+        overture_release=None,
+        **options,
+    ):
         steps = (only,) if only else STEPS
         if "faa" in steps:
             self.import_faa(cycle, faa_zip)
+        if "osm" in steps:
+            self.import_osm(overture_release)
 
     def import_faa(self, cycle, zip_path):
         if zip_path:
@@ -48,5 +62,15 @@ class Command(BaseCommand):
                 f"FAA: {result.airports_created} airports added, "
                 f"{result.airports_updated} updated, "
                 f"{result.airports_deleted} removed; {result.runways} runways"
+            )
+        )
+
+    def import_osm(self, release):
+        self.stdout.write("OSM: reading airport boundaries and aprons from Overture")
+        result = osm.load(release)
+        self.stdout.write(
+            self.style.SUCCESS(
+                f"OSM ({result.release}): {result.with_boundary} of {result.airports} "
+                f"airports have a boundary, {result.with_ramp} a ramp"
             )
         )

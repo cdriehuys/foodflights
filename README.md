@@ -2,7 +2,7 @@
 
 A personal, self-hosted web tool for finding US airports with food on the field or a short walk from the ramp, and keeping track of where I've been.
 
-Status: early development. A Django project with a custom user model the data models (airports, places, and my notes, visits and corrections), and the start of the data pipeline (FAA airports and runways); no app features yet. See [Development](#development).
+Status: early development. A Django project with a custom user model the data models (airports, places, and my notes, visits and corrections), and the start of the data pipeline (FAA airports and runways, OSM boundaries and ramps); no app features yet. See [Development](#development).
 
 ## Why self-hosted works
 
@@ -31,7 +31,7 @@ The reasoning behind long-term decisions is recorded in [docs/decisions/](docs/d
 | Need | Source | Notes |
 |---|---|---|
 | Airports, runways, fuel, airline service | FAA NASR (28-day cycle) | Public domain. FAR 139 Class I flags airline airports |
-| Airport boundary, ramp (aprons/terminals) | OpenStreetMap | Only ~43% of nearby airports have a boundary drawn |
+| Airport boundary, ramp (aprons) | OpenStreetMap, via Overture Maps' base theme ([ADR 0004](docs/decisions/0004-use-overture-for-osm-airport-data.md)) | About 70% of airports have a boundary (3,300 of 4,720); about half of those within 120 nm of KTTA |
 | Restaurants | Overture Maps (main), OpenStreetMap (secondary) | Open licenses; Overture has far more coverage |
 | Hours | OpenStreetMap `opening_hours` + my notes | Usually missing (~8% of places) |
 | Pilot knowledge | My notes | "verified", "closed", "crew car", ramp location, visited dates |
@@ -102,6 +102,8 @@ The admin is at <http://localhost:8000/admin/>. To debug the server, run the **D
 - `src/airports/`: airports and runways from FAA NASR, with OpenStreetMap boundary and ramp geometry.
 - `src/places/`: food places from Overture and OpenStreetMap, each matched to one airport and classified as on-field, walkable or nearby.
 - `src/personal/`: my notes, visits and corrections. They refer to airports by FAA site number and to places by source IDs, name and location, so they survive the pipeline rebuilding airports and places.
-- `src/pipeline/`: the data pipeline. `manage.py rebuild` downloads the current FAA NASR cycle and replaces airports and runways with all public-use, open US airports, keeping each airport's row (by FAA site number). `--cycle YYYY-MM-DD` picks another cycle and `--faa-zip PATH` loads a downloaded `*_APT_CSV.zip`.
-- Run tests with `uv run pytest`. They use the devcontainer's PostGIS database, where pytest-django creates a separate test database.
+- `src/pipeline/`: the data pipeline. `manage.py rebuild` runs its steps in order; `--only STEP` runs one.
+  - `faa`: downloads the current FAA NASR cycle and replaces airports and runways with all public-use, open US airports, keeping each airport's row (by FAA site number). `--cycle YYYY-MM-DD` picks another cycle and `--faa-zip PATH` loads a downloaded `*_APT_CSV.zip`.
+  - `osm`: sets each airport's boundary (OSM aerodrome polygon) and ramp (aprons inside it) from Overture Maps' base theme, read with DuckDB from Overture's S3 bucket. See [ADR 0004](docs/decisions/0004-use-overture-for-osm-airport-data.md). `--overture-release` picks a release other than the latest. Takes a few minutes. Airports with no boundary use a circle of `ON_FIELD_FALLBACK_M` (setting) around the reference point instead.
+- Run tests with `uv run pytest`. They use the devcontainer's PostGIS database, where pytest-django creates a separate test database. Tests can't use the network (`src/conftest.py` blocks it), so downloads must be stubbed.
 - Lint and format with `uv run ruff check .` and `uv run ruff format .`.

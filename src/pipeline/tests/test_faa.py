@@ -101,7 +101,7 @@ def test_reload_replaces_previous_data(nasr_zip, tmp_path):
 
 @pytest.mark.django_db
 def test_rebuild_command(nasr_zip, capsys):
-    call_command("rebuild", faa_zip=str(nasr_zip))
+    call_command("rebuild", only="faa", faa_zip=str(nasr_zip))
 
     out = capsys.readouterr().out
     assert "1 airports added, 0 updated, 0 removed; 2 runways" in out

@@ -1,5 +1,8 @@
+from django.conf import settings
 from django.contrib.gis.db import models
 from django.contrib.postgres.fields import ArrayField
+
+from .geometry import circle
 
 
 class Airport(models.Model):
@@ -60,6 +63,13 @@ class Airport(models.Model):
         Terminal food at these airports is usually behind security.
         """
         return self.far_139_type.startswith("I ")
+
+    def on_field_area(self):
+        """The area counted as on the field: the OSM boundary, or, for airports without
+        one, a circle of ON_FIELD_FALLBACK_M around the reference point."""
+        if self.boundary:
+            return self.boundary
+        return circle(self.location, settings.ON_FIELD_FALLBACK_M)
 
 
 class Runway(models.Model):
