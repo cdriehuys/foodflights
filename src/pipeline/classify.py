@@ -3,14 +3,16 @@
 - on-field: inside the airport's OSM boundary or, for airports without one, within
   ON_FIELD_FALLBACK_M of the FAA reference point (the area `Airport.on_field_area()`
   describes)
-- walkable: within WALKABLE_M of the ramp (the OSM aprons) or, with no ramp, of the
-  reference point
+- walkable: within WALKABLE_M of the ramp
 - nearby: any other place; the places step only keeps places within NEARBY_M of the
   on-field area
 
-Every place also gets its distance from the ramp. Places added by hand (no source IDs) are
-left alone. Airline airports (FAR 139 Class I) aren't excluded: the result counts their
-on-field and walkable places, whose food is usually behind security.
+The ramp is my ramp mark (personal app) if I've set one, else the OSM aprons, else the
+reference point. A ramp mark doesn't move the on-field area.
+
+Every place gets its distance from the ramp. Places added by hand (no source IDs) keep the
+class from their AddedPlace. Airline airports (FAR 139 Class I) aren't excluded: the result
+counts their on-field and walkable places, whose food is usually behind security.
 
 The work happens in one PostGIS UPDATE on geography columns, so distances are in metres on
 the spheroid and re-running the step takes seconds.
@@ -23,6 +25,7 @@ from django.db import connection, transaction
 from django.db.models import Count, Q
 
 from airports.models import Airport
+from personal.models import RampMark
 from places.models import Place
 
 from .progress import Reporter
@@ -46,11 +49,13 @@ class ClassifyResult:
 
 def _update_sql(limit_airports):
     place, airport = Place._meta.db_table, Airport._meta.db_table
-    distance = "ST_Distance(COALESCE(a.ramp, a.location), p.location)"
+    ramp_mark = RampMark._meta.db_table
+    distance = "ST_Distance(COALESCE(r.location, a.ramp, a.location), p.location)"
     sql = f"""
         UPDATE {place} p
         SET ramp_distance_m = round({distance}),
             classification = CASE
+                WHEN p.overture_id IS NULL AND p.osm_id IS NULL THEN p.classification
                 WHEN (a.boundary IS NOT NULL AND ST_Covers(a.boundary, p.location))
                   OR (a.boundary IS NULL AND ST_DWithin(a.location, p.location, %(fallback)s))
                 THEN %(on_field)s
@@ -58,8 +63,8 @@ def _update_sql(limit_airports):
                 ELSE %(nearby)s
             END
         FROM {airport} a
+        LEFT JOIN {ramp_mark} r ON r.airport_id = a.site_no
         WHERE p.airport_id = a.id
-          AND (p.overture_id IS NOT NULL OR p.osm_id IS NOT NULL)
     """
     if limit_airports:
         sql += " AND a.id = ANY(%(airports)s)"

@@ -3,10 +3,10 @@ import tempfile
 
 from django.core.management.base import BaseCommand, CommandError
 
-from pipeline import classify, faa, osm, places
+from pipeline import classify, corrections, faa, osm, places
 from pipeline.progress import Reporter
 
-STEPS = ("faa", "osm", "places", "classify")
+STEPS = ("faa", "osm", "places", "classify", "corrections")
 
 
 class Command(BaseCommand):
@@ -49,6 +49,8 @@ class Command(BaseCommand):
             self.import_places(overture_release)
         if "classify" in steps:
             self.classify_places()
+        if "corrections" in steps:
+            self.apply_corrections()
 
     def write_progress(self, line):
         # Flushed so progress shows up when output goes to a log rather than a terminal
@@ -110,3 +112,20 @@ class Command(BaseCommand):
                 "walkable at airline airports"
             )
         )
+
+    def apply_corrections(self):
+        result = corrections.apply(progress=self.progress)
+        relinked = (
+            f"{result.notes.relinked:,} notes, {result.visits.relinked:,} visits, "
+            f"{result.corrections.relinked:,} corrections"
+        )
+        summary = (
+            f"Corrections: {result.added_places:,} added places; re-linked {relinked}; "
+            f"{len(result.needs_review):,} need review"
+        )
+        shown = result.needs_review[: corrections.REVIEW_LIMIT]
+        if shown:
+            more = len(result.needs_review) - len(shown)
+            summary += ": " + ", ".join(shown) + (f" and {more:,} more" if more else "")
+        style = self.style.WARNING if result.needs_review else self.style.SUCCESS
+        self.stdout.write(style(summary))

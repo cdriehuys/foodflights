@@ -2,6 +2,7 @@ import pytest
 from django.contrib.gis.geos import MultiPolygon, Polygon
 from django.core.management import call_command
 
+from personal.models import RampMark
 from pipeline import classify
 from pipeline.tests.geo import airport, at
 from places.models import Place
@@ -115,7 +116,7 @@ def test_osm_only_place_is_classified():
     assert classified(p)[0] == ON_FIELD
 
 
-def test_hand_added_place_is_left_alone():
+def test_hand_added_place_keeps_its_class_and_gets_a_distance():
     field = airport(save=True)
     p = Place.objects.create(
         name="Mine", location=at(1400), airport=field, classification=WALKABLE
@@ -123,7 +124,48 @@ def test_hand_added_place_is_left_alone():
 
     classify.classify()
 
-    assert classified(p) == (WALKABLE, None)
+    cls, distance = classified(p)
+    assert cls == WALKABLE
+    assert distance == pytest.approx(1400, abs=5)
+
+
+def test_ramp_mark_moves_the_ramp():
+    field = airport(boundary=BOUNDARY, ramp=RAMP, save=True)
+    p = place(field, at(-1500))  # 1,950 m from the OSM apron
+    RampMark.objects.create(airport=field, location=at(-900))  # reclassifies
+
+    cls, distance = classified(p)
+    assert cls == WALKABLE
+    assert distance == pytest.approx(600, abs=5)
+
+
+def test_ramp_mark_does_not_move_fallback_circle():
+    field = airport(save=True)
+    p = place(field, at(-900))
+    RampMark.objects.create(airport=field, location=at(-900))
+
+    assert classified(p) == (WALKABLE, 0)
+
+
+def test_deleting_ramp_mark_reclassifies():
+    field = airport(save=True)
+    p = place(field, at(-1200))
+    mark = RampMark.objects.create(airport=field, location=at(-1200))
+    assert classified(p)[0] == WALKABLE
+
+    mark.delete()
+
+    assert classified(p)[0] == NEARBY
+
+
+def test_ramp_mark_reclassifies_only_its_airport():
+    a, b = airport("A", save=True), airport("B", save=True)
+    pa, pb = place(a, at(100)), place(b, at(100))
+
+    RampMark.objects.create(airport=a, location=at(0))
+
+    assert classified(pa)[0] == ON_FIELD
+    assert classified(pb) == ("", None)
 
 
 def test_limits_to_given_airports():

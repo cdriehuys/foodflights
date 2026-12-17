@@ -37,3 +37,4 @@ ADRs are records of a decision at a point in time, so once accepted, their body 
 | [0003](0003-reference-pipeline-data-by-stable-keys.md) | Reference pipeline data by stable keys, not cascading foreign keys | Accepted |
 | [0004](0004-use-overture-for-osm-airport-data.md) | Use Overture, not Overpass, for OSM airport data | Accepted |
 | [0005](0005-use-overpass-for-osm-restaurants.md) | Use Overpass for OSM restaurants, queried around airports | Accepted |
+| [0006](0006-apply-corrections-at-read-time.md) | Apply corrections at read time | Accepted |

@@ -47,6 +47,11 @@ class PlaceReference(models.Model):
     def is_matched(self):
         return self.place_id is not None
 
+    @property
+    def needs_review(self):
+        """Whether the reference names a place that no longer matches one."""
+        return self.place_id is None and self.has_place_reference()
+
     def has_place_reference(self):
         return bool(
             self.place_id
@@ -59,12 +64,17 @@ class PlaceReference(models.Model):
         if not self.has_place_reference():
             raise ValidationError("Choose a place.")
 
+    def copy_snapshot(self, place):
+        """Point at `place` and copy its source IDs, name and location."""
+        self.place = place
+        self.overture_id = place.overture_id
+        self.osm_id = place.osm_id
+        self.place_name = place.name
+        self.place_location = place.location
+
     def save(self, *args, **kwargs):
         if self.place is not None:
-            self.overture_id = self.place.overture_id
-            self.osm_id = self.place.osm_id
-            self.place_name = self.place.name
-            self.place_location = self.place.location
+            self.copy_snapshot(self.place)
         super().save(*args, **kwargs)
 
 
@@ -152,6 +162,11 @@ class PlaceCorrection(PlaceReference, PlaceOverrides):
                 condition=models.Q(osm_id__isnull=False),
                 name="unique_correction_per_osm_place",
             ),
+            models.UniqueConstraint(
+                fields=("place",),
+                condition=models.Q(place__isnull=False),
+                name="unique_correction_per_place",
+            ),
         )
 
     def __str__(self):
@@ -162,9 +177,19 @@ class PlaceCorrection(PlaceReference, PlaceOverrides):
 
 
 class AddedPlace(models.Model):
-    """A place the open data missed. The pipeline adds it to each rebuild."""
+    """A place the open data missed. The pipeline keeps a place row for it, with no source
+    IDs, through every rebuild."""
 
     airport = airport_field()
+    place = models.OneToOneField(
+        Place,
+        null=True,
+        blank=True,
+        editable=False,
+        on_delete=models.SET_NULL,
+        related_name="added_place",
+        help_text="The pipeline's row for it. Empty means its airport isn't imported.",
+    )
     name = models.CharField(max_length=256)
     location = models.PointField(geography=True)
     category = models.CharField(max_length=64, blank=True)
@@ -174,6 +199,10 @@ class AddedPlace(models.Model):
 
     def __str__(self):
         return self.name
+
+    @property
+    def needs_review(self):
+        return self.place_id is None
 
 
 class RampMark(models.Model):

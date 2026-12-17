@@ -3,6 +3,7 @@ from django.contrib.gis.geos import Point
 from django.db import IntegrityError
 
 from airports.models import Airport
+from personal.models import PlaceCorrection
 from places.models import Place
 
 
@@ -60,3 +61,46 @@ def test_duplicate_source_id_rejected(airport):
 )
 def test_hours_known(hours, expected):
     assert Place(opening_hours=hours).hours_known is expected
+
+
+@pytest.mark.django_db
+def test_with_corrections_falls_back_to_pipeline_values(airport):
+    make_place(airport, "Cafe", category="cafe", is_fast_food=True)
+
+    p = Place.objects.with_corrections().get()
+
+    assert p.effective_classification == Place.Classification.WALKABLE
+    assert p.effective_category == "cafe"
+    assert p.effective_is_fast_food is True
+    assert p.hidden_reason == ""
+
+
+@pytest.mark.django_db
+def test_with_corrections_overrides(airport):
+    p = make_place(airport, "Cafe", category="cafe", is_fast_food=True)
+    PlaceCorrection.objects.create(
+        place=p,
+        classification=Place.Classification.ON_FIELD,
+        category="restaurant",
+        is_fast_food=False,
+    )
+
+    p = Place.objects.with_corrections().get()
+
+    assert p.effective_classification == Place.Classification.ON_FIELD
+    assert p.effective_category == "restaurant"
+    assert p.effective_is_fast_food is False
+    assert p.classification == Place.Classification.WALKABLE
+
+
+@pytest.mark.django_db
+def test_shown_hides_hidden_places(airport):
+    make_place(airport, "Open")
+    closed = make_place(airport, "Closed")
+    PlaceCorrection.objects.create(
+        place=closed, hidden_reason=PlaceCorrection.HiddenReason.CLOSED
+    )
+
+    assert [p.name for p in Place.objects.shown()] == ["Open"]
+    hidden = Place.objects.with_corrections().get(name="Closed")
+    assert hidden.hidden_reason == "closed"

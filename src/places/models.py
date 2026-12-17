@@ -1,4 +1,31 @@
 from django.contrib.gis.db import models
+from django.db.models import F, Value
+from django.db.models.functions import Coalesce, NullIf
+
+
+class PlaceQuerySet(models.QuerySet):
+    def with_corrections(self):
+        """Annotate each place with its values after my correction (personal app), if it
+        has one: effective_classification, effective_category, effective_is_fast_food and
+        hidden_reason (blank when shown)."""
+
+        def corrected(field):
+            return NullIf(F(f"placecorrections__{field}"), Value(""))
+
+        return self.annotate(
+            effective_classification=Coalesce(
+                corrected("classification"), F("classification")
+            ),
+            effective_category=Coalesce(corrected("category"), F("category")),
+            effective_is_fast_food=Coalesce(
+                F("placecorrections__is_fast_food"), F("is_fast_food")
+            ),
+            hidden_reason=Coalesce(F("placecorrections__hidden_reason"), Value("")),
+        )
+
+    def shown(self):
+        """Places not hidden by a correction, with corrections applied."""
+        return self.with_corrections().filter(hidden_reason="")
 
 
 class Place(models.Model):
@@ -55,8 +82,13 @@ class Place(models.Model):
     ramp_distance_m = models.PositiveIntegerField(
         null=True,
         blank=True,
-        help_text="Distance from the ramp (or the airport reference point) in metres.",
+        help_text=(
+            "Distance in metres from the ramp: my ramp mark, else the OSM aprons, else "
+            "the airport reference point."
+        ),
     )
+
+    objects = PlaceQuerySet.as_manager()
 
     class Meta:
         ordering = ("airport", "classification", "ramp_distance_m")

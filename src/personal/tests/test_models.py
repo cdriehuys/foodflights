@@ -105,3 +105,26 @@ def test_visit_with_and_without_place(airport, place):
 def test_place_note_needs_a_place():
     with pytest.raises(ValidationError):
         PlaceNote(text="Where?").clean()
+
+
+@pytest.mark.django_db
+def test_one_correction_per_place(place):
+    PlaceCorrection.objects.create(place=place)
+    second = PlaceCorrection(place=place)
+    second.overture_id = second.osm_id = None
+
+    with pytest.raises(IntegrityError):
+        # Skip save()'s snapshot copy, which would hit the source ID constraints first
+        PlaceCorrection.objects.bulk_create([second])
+
+
+@pytest.mark.django_db
+def test_needs_review(place):
+    note = PlaceNote.objects.create(place=place, text="Pie")
+    assert not note.needs_review
+
+    place.delete()
+    note.refresh_from_db()
+
+    assert note.needs_review
+    assert not PlaceNote(text="No place").needs_review

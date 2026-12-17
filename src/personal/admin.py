@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.contrib.gis.admin import GISModelAdmin
+from django.db.models import Q
 
 from .models import AddedPlace, AirportNote, PlaceCorrection, PlaceNote, RampMark, Visit
 
@@ -7,6 +8,8 @@ SNAPSHOT_FIELDS = ("overture_id", "osm_id", "place_name", "place_location")
 
 
 class MatchedFilter(admin.SimpleListFilter):
+    """Unmatched: names a place, but the pipeline found no current match for it."""
+
     title = "matched"
     parameter_name = "matched"
 
@@ -17,7 +20,12 @@ class MatchedFilter(admin.SimpleListFilter):
         if self.value() == "yes":
             return queryset.filter(place__isnull=False)
         if self.value() == "no":
-            return queryset.filter(place__isnull=True)
+            names_a_place = (
+                Q(overture_id__isnull=False)
+                | Q(osm_id__isnull=False)
+                | (~Q(place_name="") & Q(place_location__isnull=False))
+            )
+            return queryset.filter(names_a_place, place__isnull=True)
         return queryset
 
 
@@ -31,6 +39,10 @@ class PlaceReferenceAdmin(admin.ModelAdmin):
     @admin.display(boolean=True, description="matched")
     def matched(self, obj):
         return obj.is_matched
+
+    @admin.display(boolean=True, description="needs review")
+    def needs_review(self, obj):
+        return obj.needs_review
 
 
 @admin.register(AirportNote)
@@ -49,8 +61,8 @@ class PlaceNoteAdmin(PlaceReferenceAdmin):
 
 @admin.register(Visit)
 class VisitAdmin(PlaceReferenceAdmin):
-    list_display = ("airport", "date", "place_name")
-    list_filter = ("date",)
+    list_display = ("airport", "date", "place_name", "needs_review")
+    list_filter = ("date", MatchedFilter)
     search_fields = ("airport__ident", "place_name", "note")
     autocomplete_fields = ("airport", "place")
     date_hierarchy = "date"
@@ -71,7 +83,13 @@ class PlaceCorrectionAdmin(PlaceReferenceAdmin):
 
 @admin.register(AddedPlace)
 class AddedPlaceAdmin(GISModelAdmin):
-    list_display = ("name", "airport", "classification", "category")
+    list_display = ("name", "airport", "classification", "category", "needs_review")
+    readonly_fields = ("place",)
+
+    @admin.display(boolean=True, description="needs review")
+    def needs_review(self, obj):
+        return obj.needs_review
+
     search_fields = ("name", "airport__ident")
     autocomplete_fields = ("airport",)
 
