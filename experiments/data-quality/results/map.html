@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoodFlights data-quality experiment</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  html, body, #map { height: 100%; margin: 0; font: 14px system-ui, sans-serif; }
+  .legend { background: #fff; padding: 8px 10px; border-radius: 6px; line-height: 1.6; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="map-data.js"></script>
+<script>
+  const map = L.map('map').setView([35.58, -79.10], 8);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '&copy; OpenStreetMap contributors',
+    // OSM's tile policy requires a Referer; send at least the page's origin even if the browser default is stricter
+    referrerPolicy: 'strict-origin-when-cross-origin'
+  }).addTo(map);
+
+  if (location.protocol === 'file:') {
+    const warn = L.control({ position: 'topright' });
+    warn.onAdd = () => {
+      const d = L.DomUtil.create('div', 'legend');
+      d.innerHTML = '<b>Map tiles need a web server.</b><br>Opened from disk, the browser sends no referrer and ' +
+        'OpenStreetMap refuses the tiles.<br>Run <code>python3 -m http.server 8765</code> in this folder and open ' +
+        '<code>http://localhost:8765/map.html</code>.';
+      return d;
+    };
+    warn.addTo(map);
+  }
+
+  L.circle([35.5824, -79.1013], { radius: 100 * 1852, fill: false, color: '#888', dashArray: '6 6' }).addTo(map);
+
+  const color = a => a.airline_airport ? '#9e9e9e'
+    : (a.on_field ? '#2e7d32' : a.walkable ? '#f9a825' : '#c62828');
+
+  const byAirport = {};
+  for (const p of window.PLACES) (byAirport[p.airport] ||= []).push(p);
+
+  for (const a of window.AIRPORTS) {
+    const places = byAirport[a.id] || [];
+    const list = places.map(p =>
+      `<li><b>${p.name}</b> — ${p.class}, ${p.ramp_m} m, ${p.category} <small>(${p.sources})</small></li>`).join('');
+    L.circleMarker([a.lat, a.lon], {
+      radius: a.meets_defaults ? 8 : 5, color: color(a), fillOpacity: 0.85, weight: 1
+    }).bindPopup(
+      `<b>${a.id}</b> ${a.name}<br>${a.dist_nm.toFixed(0)} nm · ${a.longest_ft} ft · ${a.fuel || 'no fuel listed'}` +
+      (a.airline_airport ? '<br><i>Airline airport: terminal food is likely behind security</i>' : '') +
+      (list ? `<ul>${list}</ul>` : '<br>No on-field or walkable food found')
+    ).addTo(map);
+  }
+
+  const legend = L.control({ position: 'bottomleft' });
+  legend.onAdd = () => {
+    const d = L.DomUtil.create('div', 'legend');
+    d.innerHTML = [
+      ['#2e7d32', 'Food on-field'], ['#f9a825', 'Food walkable (≤ 800 m)'],
+      ['#c62828', 'No food found'], ['#9e9e9e', 'Airline airport']
+    ].map(([c, t]) => `<div><span class="dot" style="background:${c}"></span>${t}</div>`).join('') +
+      '<div><small>Large dot = meets defaults (≥ 2,000 ft, 100LL). Dashed ring = 100 nm.</small></div>';
+    return d;
+  };
+  legend.addTo(map);
+</script>
+</body>
+</html>

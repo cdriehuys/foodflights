@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Django
+db.sqlite3
+/media/
+/staticfiles/
+
+# Secrets and local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# Editors / OS
+.DS_Store

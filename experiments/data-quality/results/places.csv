@@ -1,0 +1,886 @@
+airport,class,name,category,ramp_m,sources,overture_confidence,osm_hours,kept,lat,lon
+5W5,on-field,Aviator Brewing Company,brewery,154,overture,0.7746017575263977,,True,35.620794,-78.7017
+5W5,nearby,Bohoggers,bar,1471,overture,0.8399088382720947,,True,35.615362,-78.685002
+BQ1,walkable,Pik N Pig,restaurant,97,osm+overture,0.9902192950248718,Tu-Sa 11:00-20:00,True,35.340802,-79.437105
+RDU,on-field,42nd St. Oyster Bar,bar,12,overture,0.5843814611434937,,True,35.877343,-78.793528
+RDU,on-field,Varsity Grill,restaurant,21,overture,0.77,,True,35.87427,-78.790143
+RDU,on-field,La Tapenade,restaurant,30,overture,0.9556217193603516,,True,35.874309,-78.789896
+RDU,on-field,La Farm Bakery- RDU Airport,casual_eatery,31,overture,0.9855847954750061,,True,35.877225,-78.793957
+RDU,on-field,Char-Grill,fast_food,38,osm+overture,0.9199122190475464,,True,35.873814,-78.790335
+RDU,on-field,United Club,lounge,43,overture,0.9722161889076233,,True,35.876988,-78.793788
+RDU,on-field,Jason's Deli,restaurant,45,osm+overture,0.9690924882888794,,True,35.876852,-78.794443
+RDU,on-field,Puro Gusto,restaurant,46,osm,,,True,35.874348,-78.789697
+RDU,on-field,Popeyes Louisiana Kitchen,fast_food_restaurant,47,overture,0.923306405544281,,True,35.877232,-78.793167
+RDU,on-field,American Cafe,restaurant,54,overture,0.77,,True,35.874573,-78.790061
+RDU,on-field,42nd Street Bar Rdu,restaurant,60,overture,0.5368015766143799,,True,35.876826,-78.793587
+RDU,on-field,ACC American Café,restaurant,62,osm+overture,0.9592713117599487,,True,35.874516,-78.789494
+RDU,on-field,Black & White Coffee Roasters,cafe,62,osm,,,True,35.877829,-78.793288
+RDU,on-field,Bento Sushi,restaurant,62,overture,0.45161154866218567,,False,35.876693,-78.794426
+RDU,on-field,Raleigh Beer Garden,bar,65,osm,,,True,35.873759,-78.790684
+RDU,on-field,American Airlines Admirals Club,lounge,69,overture,0.766739010810852,,True,35.87754,-78.792929
+RDU,on-field,Starbucks,cafe,72,osm+overture,0.9199122190475464,,True,35.874628,-78.789656
+RDU,on-field,Raleigh Tap Room,restaurant,75,overture,0.8091989755630493,,True,35.876645,-78.793897
+RDU,on-field,Raleigh Brewing,alcoholic_beverage_venue,93,overture,0.77,,True,35.876441,-78.794617
+RDU,on-field,US Airways Club,lounge,96,overture,0.1568535417318344,,False,35.876413,-78.793961
+RDU,on-field,Crawford's Genuine,restaurant,101,osm,,,True,35.877898,-78.792755
+RDU,on-field,Five Guys,restaurant,105,overture,0.8544168782234192,,True,35.8764,-78.794828
+RDU,on-field,USO,lounge,123,overture,0.9722161889076233,,True,35.876371,-78.793077
+RDU,on-field,Rush Bowls,restaurant,127,overture,0.77,,True,35.876305,-78.79512
+RDU,on-field,Dunkin',coffee_shop,133,overture,0.964084267616272,,True,35.876565,-78.792572
+RDU,on-field,California Pizza Kitchen,restaurant,183,overture,0.8521609207987786,,True,35.878493,-78.792182
+RDU,on-field,Dale Earnhardt Jr.'s Whiskey River Beer and Wings,restaurant,215,overture,0.9259536862373352,,True,35.875642,-78.795651
+RDU,on-field,Popeyes,fast_food,242,osm+overture,0.9309313297271729,,True,35.875601,-78.796059
+RDU,on-field,Whisky River,restaurant,251,osm+overture,0.9199122190475464,,True,35.875395,-78.795901
+RDU,on-field,Green Leaf's Grill,casual_eatery,251,overture,0.77,,True,35.87582,-78.787691
+RDU,on-field,JQ's Corner Cafe,fast_food_restaurant,253,overture,0.77,,True,35.878979,-78.791686
+RDU,on-field,Adios! by Oscar Diaz,restaurant,280,osm+overture,0.77,,True,35.879217,-78.79155
+RDU,on-field,RDU The Corner,cafe,297,overture,0.9652084136009216,,True,35.879354,-78.791456
+RDU,on-field,Five Guys,restaurant,379,overture,0.9199122190475464,,True,35.872892,-78.79507
+RDU,on-field,Bento Sushi,restaurant,443,overture,0.45161154866218567,,False,35.871435,-78.794863
+RDU,on-field,BurgerFi,fast_food_restaurant,475,overture,0.8,,True,35.86971,-78.78943
+RDU,nearby,Brueggers Bagels,casual_eatery,1078,overture,0.25,,False,35.900765,-78.768469
+RDU,nearby,Flight Deck NC,bar,1101,overture,0.77,,True,35.900291,-78.767184
+RDU,nearby,Torch Coffee Roasters & Coffee Bar,coffee_shop,1131,overture,0.77,,True,35.900247,-78.766582
+RDU,nearby,Voyager Systems Inc,restaurant,1186,overture,0.95,,True,35.901226,-78.767156
+RDU,nearby,Wild Turkey Lounge...,lounge,1236,overture,0.9902192950248718,,True,35.899123,-78.763672
+RDU,nearby,Angus Barn,restaurant,1259,osm+overture,0.9449310898780823,Mo-Fr 17:00-21:30; Sa-Su 16:00-21:30,True,35.899242,-78.763463
+RDU,nearby,Carvel Express,casual_eatery,1325,overture,0.5761633515357971,,True,35.8609,-78.7926
+RDU,nearby,Estampa Gaucha Brazilian Steakhouse,restaurant,1489,osm,,,True,35.904815,-78.781223
+RDU,nearby,Starbucks Coffee Company,coffee_shop,1496,overture,0.9199122190475464,,True,35.902495,-78.785834
+SOP,walkable,Whispering Pies Pizzeria,restaurant,723,osm+overture,0.9722161889076233,Mo-Sa 11:00-21:00; Su 12:00-20:00,True,35.227592,-79.396688
+SOP,nearby,Starbucks,cafe,805,osm,,Mo-Su 06:00-20:00,True,35.226932,-79.396028
+SOP,nearby,Jersey Mike's Subs,fast_food,856,osm+overture,0.9773875910043717,Mo-Su 10:00-21:00,True,35.226403,-79.396573
+SOP,nearby,Starbucks Coffee Company,coffee_shop,888,overture,0.9199122190475464,,True,35.226266,-79.395431
+SOP,nearby,Wisco Taco Foxtrot,restaurant,951,osm+overture,0.4334048330783844,,True,35.226339,-79.402169
+SOP,nearby,Roast,restaurant,972,osm+overture,0.9199122190475464,,True,35.226345,-79.40271
+SOP,nearby,Starbucks,cafe,987,osm+overture,0.9996306136786938,Mo-Fr 05:00-21:00,True,35.225819,-79.401715
+SOP,nearby,McDonald's,fast_food,1017,osm+overture,0.9659667608737945,,True,35.225423,-79.401366
+SOP,nearby,Mulligans Creamery,casual_eatery,1113,overture,0.4050421416759491,,False,35.225433,-79.40389
+SOP,nearby,Mean Bean Coffee,coffee_shop,1323,overture,0.6440509557723999,,True,35.22387,-79.40518
+SOP,nearby,Domino's,fast_food,1363,osm+overture,0.9901711344718933,,True,35.246329,-79.405996
+BUY,nearby,Britt Management Inc,restaurant,1320,overture,0.95,,True,36.048742,-79.458372
+5W4,walkable,PK's Grill & Pub,restaurant,200,osm+overture,0.9996734261512756,,True,35.018243,-79.190054
+5W4,walkable,Aviator's Grill And Pub,restaurant,235,overture,0.9199122190475464,,True,35.018044,-79.189692
+JNX,on-field,Sam's Flying Scoops,casual_eatery,77,overture,0.9902192950248718,,True,35.54762,-78.38932
+JNX,on-field,Low and Slow Smokehouse,restaurant,88,osm+overture,0.9931249022483826,Mo-We 07:00-20:00; Th-Sa 07:00-23:00; Su 07:00-20:00,True,35.547769,-78.389457
+JNX,nearby,Ana's Restaurant & NY Style Pizza,fast_food,1050,osm+overture,0.9199122190475464,,True,35.556042,-78.386315
+43A,nearby,Martha's Grill,casual_eatery,893,overture,0.9199122190475464,,True,35.391921,-79.786087
+43A,nearby,Sherry's Restaurant,restaurant,930,overture,0.9492434859275818,,True,35.382567,-79.780335
+3A4,walkable,Southeast Restaurant,restaurant,520,overture,0.95,,True,35.942527,-79.679783
+FAY,on-field,Tailwinds,restaurant,15,overture,0.77,,True,34.990635,-78.887025
+FAY,on-field,FAY Snack Bar,coffee_shop,27,overture,0.6852937936782837,,True,34.990593,-78.88741
+FAY,nearby,Bimbo Bakeries USA,casual_eatery,924,overture,0.5248900651931763,,True,34.99779,-78.89248
+HBI,walkable,Wayne’s World Bar & Grill,restaurant,689,overture,0.9722161889076233,,True,35.649059,-79.887647
+4W4,nearby,Rock of Ages Winery & Vineyard,winery,1293,overture,0.9722161889076233,,True,36.288664,-79.065992
+LHZ,nearby,Brazils Munchies,restaurant,901,overture,0.77,,True,36.03129,-78.332254
+N97,nearby,Farm-Licious,casual_eatery,1477,overture,0.2509296238422394,,False,35.81943,-80.11725
+GSO,walkable,ACC American Cafe,cafe,498,osm+overture,0.9722161889076233,,True,36.103444,-79.936235
+GSO,walkable,Starbucks,cafe,502,osm+overture,0.9999864830076695,04:30-20:30,True,36.104062,-79.936683
+GSO,walkable,Urban Market,casual_eatery,520,overture,0.77,,True,36.103524,-79.936016
+GSO,walkable,Brush Creek Grill,restaurant,546,overture,0.77,,True,36.106192,-79.941918
+GSO,walkable,DUE SOUTH SOUTHERN KITCHEN & BAR,restaurant,546,overture,0.9955245923995971,,True,36.106165,-79.942183
+GSO,walkable,Pitcher's Restaurant @ GSO Airport Marriott,restaurant,565,overture,0.77,,True,36.106347,-79.94209
+GSO,walkable,PGA Tour Grill,restaurant,571,osm+overture,0.9365413188934326,,True,36.105023,-79.936717
+GSO,walkable,Carolina Coffee Roasting Company,food_court,584,overture,0.77,,True,36.105059,-79.936543
+GSO,walkable,Burger Bistro,restaurant,589,overture,0.77,,True,36.105184,-79.936623
+GSO,walkable,The Great American Bagel and Panini,fast_food,602,osm,,,True,36.105206,-79.936443
+GSO,walkable,Great American Bagel,casual_eatery,615,overture,0.9199122190475464,,True,36.10554,-79.936691
+GSO,walkable,The Front Porch,restaurant,628,osm,,,True,36.10549,-79.936398
+GSO,walkable,Momma Johnson's Soul Café,cafe,632,overture,0.6366372108459473,,True,36.106023,-79.937162
+GSO,walkable,"Natty Greene's Pub, GSO",bar,704,overture,0.9051782488822937,,True,36.105583,-79.935321
+GSO,walkable,Starbucks,cafe,749,osm+overture,0.77,,True,36.105033,-79.934162
+GSO,nearby,Greensboro Artisanal Marketplace,casual_eatery,810,overture,0.77,,True,36.105008,-79.933347
+GSO,nearby,Paradies Airport Shop,restaurant,1106,overture,0.77,,True,36.10685,-79.951355
+GSO,nearby,The Great American Grill,restaurant,1469,overture,0.77,,True,36.093667,-79.927798
+RCZ,nearby,Fire Bell BBQ Company Cooking Area,restaurant,1003,overture,0.8649053573608398,,True,34.89825,-79.75259
+RCZ,nearby,Legacy catering and Food Truck Restaurant,restaurant,1031,overture,0.818006694316864,,True,34.900477,-79.761214
+RCZ,nearby,The Original Mama's Kitchen,restaurant,1081,overture,0.7356130480766296,,True,34.90092,-79.76136
+RCZ,nearby,Hunt Brothers Pizza,restaurant,1107,overture,0.9568740725517273,,True,34.895613,-79.748661
+RCZ,nearby,OT'z     Oliver's Tavern,bar,1215,overture,0.4415363669395447,,False,34.90195,-79.7626
+RCZ,nearby,Chill Sports Bar,bar,1245,overture,0.4684097468852997,,False,34.902294,-79.762183
+GWW,nearby,Aaron’s Restaurant,restaurant,1177,osm+overture,0.9814218282699585,,True,35.449567,-77.970624
+W03,nearby,Mellobuttercup Ice Cream Co.,restaurant,889,overture,0.77,,True,35.762193,-77.959035
+W03,nearby,Pizza Enterprises Inc,restaurant,1409,overture,0.95,,True,35.758738,-77.955137
+W03,nearby,Herbalife of wilson,smoothie_juice_bar,1461,overture,0.8298336863517761,,True,35.75943,-77.9534
+W03,nearby,Wilson Nutrition,smoothie_juice_bar,1477,overture,0.9939677715301514,,True,35.75972,-77.952836
+W03,nearby,Delicias Mexicanas Yolis Taqueria,restaurant,1491,overture,0.6914549469947815,,True,35.759515,-77.952856
+W03,nearby,Something Different,restaurant,1495,overture,0.9866243600845337,,True,35.759948,-77.95234
+W40,nearby,Hwy 55 Corp Office,restaurant,844,overture,0.9125068783760071,,True,35.221319,-78.047904
+W40,nearby,Hwy 55 Burgers Shakes & Fries,restaurant,872,overture,0.95,,True,35.221745,-78.048214
+N83,nearby,Rio Grande,restaurant,1364,overture,0.48216575384140015,,False,36.189545,-80.01884
+LBT,walkable,PASTELES CHRISTIAN LUMBERTON,restaurant,329,overture,0.9199122190475464,,True,34.620644,-79.054402
+LBT,walkable,Waffle House,restaurant,574,osm+overture,0.9457424879074097,24/7,True,34.621728,-79.052048
+LBT,walkable,Dairy Queen,fast_food,636,osm+overture,0.9999545750844478,,True,34.621881,-79.051364
+LBT,walkable,Hardee's,fast_food,680,osm+overture,0.9546994566917419,,True,34.621344,-79.050448
+LBT,nearby,Ruby Tuesday,restaurant,859,osm,,,True,34.62269,-79.049098
+LBT,nearby,Burger King,fast_food,881,osm+overture,0.9902192950248718,Mo-Th 06:00-22:00; Fr-Sa 06:00-23:00; Su 06:00-22:00,True,34.622103,-79.048457
+LBT,nearby,McDonald's,fast_food,928,osm+overture,0.9902192950248718,05:00-22:00,True,34.623068,-79.048499
+LBT,nearby,Burrito Loco,restaurant,1014,overture,0.9199122190475464,,True,34.62258,-79.04713
+LBT,nearby,Huddle House,restaurant,1019,osm+overture,0.9526835083961487,,True,34.623518,-79.04767
+LBT,nearby,"365 Crabs, LLC",restaurant,1021,overture,0.559836745262146,,True,34.62281,-79.04717
+LBT,nearby,Subway,fast_food,1179,osm+overture,0.9531283974647522,09:00-22:00,True,34.622427,-79.045101
+LBT,nearby,Pizza Hut,restaurant,1246,overture,0.9606867432594299,,True,34.622794,-79.044487
+LBT,nearby,Little China Restaurant,restaurant,1254,overture,0.9596138000488281,,True,34.62322,-79.044604
+LBT,nearby,Domino's,fast_food,1280,osm+overture,0.9199122190475464,,True,34.623724,-79.044565
+LBT,nearby,CHINA GARDEN,restaurant,1288,overture,0.9710595011711121,,True,34.622945,-79.044061
+EXX,nearby,Yarborough's Restaurant,restaurant,1054,overture,0.940482497215271,,True,35.78993,-80.302715
+EXX,nearby,Davidson Auto Salvage Inc,restaurant,1423,overture,0.9199122190475464,,True,35.79279,-80.297241
+DAN,nearby,Tuscany Italian Grill,restaurant,971,overture,0.9530361294746399,,True,36.581195,-79.33668
+DAN,nearby,Jimador's Mexican Grill,restaurant,1000,osm+overture,0.9902192950248718,Mo-Th 11:00-22:00; Fr-Sa 11:00-23:00; Su 11:00-21:00,True,36.581456,-79.336759
+DAN,nearby,McDonald's,fast_food,1007,osm+overture,0.9841756224632263,Mo-Su 05:00-23:00,True,36.581466,-79.337522
+DAN,nearby,Great Wall,restaurant,1016,osm,,Mo-Th 11:00-22:30; Fr-Sa 11:00-23:00; Su 12:00-21:00,True,36.581598,-79.336763
+DAN,nearby,Isabel's Pizza,restaurant,1130,osm+overture,0.9875398874282837,Mo-Sa 10:00-22:00,True,36.582465,-79.33855
+DAN,nearby,Domino's,fast_food,1132,osm+overture,0.9843706488609314,Su-Th 10:00-00:00; Fr-Sa 10:00-01:00,True,36.581399,-79.342339
+DAN,nearby,Hardee's,fast_food,1186,osm+overture,0.9841756224632263,Mo-Th 05:00-21:00; Fr-Sa 05:00-22:00; Su 06:00-21:00,True,36.580637,-79.344796
+DAN,nearby,No longer in use,restaurant,1189,overture,0.3241637051105499,,False,36.583141,-79.337125
+DAN,nearby,Subway,fast_food,1191,osm+overture,0.9808588624000549,Mo-Su 09:00-20:00,True,36.581522,-79.343378
+DAN,nearby,Tuscany Italian Grill,restaurant,1347,osm+overture,0.9199122190475464,Tu-Th 11:00-21:30; Fr-Sa 11:00-22:30; Su 12:00-21:30,True,36.581037,-79.346922
+DAN,nearby,Burger King,fast_food,1389,osm+overture,0.9913980960845947,Mo-Sa 06:00-22:00; Su 07:00-22:00,True,36.581143,-79.347454
+DAN,nearby,Tastykake Discount Bakery Store,casual_eatery,1473,overture,0.55,,True,36.581259,-79.348594
+RWI,nearby,strawberry city,casual_eatery,1232,overture,0.77,,True,35.862894,-77.906363
+INT,walkable,Piedmont Aviation Snack Bar,restaurant,156,overture,0.9920517206192017,,True,36.139056,-80.229751
+INT,walkable,The Nile Of The Triad,bar,244,overture,0.9199122190475464,,True,36.137933,-80.230821
+INT,walkable,VIP Lounge Winston,lounge,434,overture,0.791297197341919,,True,36.1402,-80.23257
+INT,walkable,Krispy Krunchy Chicken,restaurant,505,overture,0.9550188779830933,,True,36.132406,-80.231598
+INT,walkable,VIBES Worldwide,lounge,528,overture,0.4729688763618469,,False,36.131717,-80.231407
+INT,walkable,Taqueria Belen,restaurant,538,overture,0.9199122190475464,,True,36.148856,-80.225161
+INT,walkable,Willie's Honky Tonk,bar,556,overture,0.9722161889076233,,True,36.149049,-80.224894
+INT,walkable,Taste of the Triad,restaurant,610,overture,0.9950613379478455,,True,36.149512,-80.223262
+INT,walkable,Flexx Cigar Bar & Lounge,lounge,739,overture,0.596260130405426,,True,36.135844,-80.236369
+INT,walkable,J S Pulliam’s BBQ,restaurant,741,osm+overture,0.99982255256176,,True,36.150453,-80.221796
+INT,walkable,The Womack,bar,741,overture,0.9167733192443848,,True,36.13603,-80.23643
+INT,walkable,Home Team Entertainment,fast_food_restaurant,790,overture,0.2781950533390045,,False,36.13586,-80.23695
+INT,nearby,El taquito costeño 1,fast_food_restaurant,803,overture,0.77,,True,36.13922,-80.236956
+INT,nearby,Wendy's,fast_food_restaurant,860,overture,0.9902192950248718,,True,36.138988,-80.237599
+INT,nearby,Carribean Cuisine,restaurant,886,overture,0.77,,True,36.139609,-80.237849
+INT,nearby,Yeh Mon Caribbean Restaurant,restaurant,900,overture,0.8397261446714401,,True,36.13975,-80.237992
+INT,nearby,Bellas Ice Cream Parlor,casual_eatery,903,overture,0.77,,True,36.138404,-80.238224
+INT,nearby,The Spott Sports Bar,bar,904,overture,0.8434903621673584,,True,36.131093,-80.235741
+INT,nearby,The Gist Family Kitchen,fast_food_restaurant,922,overture,0.4648629426956177,,False,36.138543,-80.238414
+INT,nearby,Mountain Fried Chicken,restaurant,950,overture,0.9902192950248718,,True,36.139081,-80.238604
+INT,nearby,China Restaurant,restaurant,1108,overture,0.9583381414413452,,True,36.134227,-80.240101
+INT,nearby,Taco Bell,fast_food_restaurant,1130,overture,0.9959182143211365,,True,36.137623,-80.240868
+INT,nearby,Wireless Leaders Nc Llc,restaurant,1141,overture,0.95,,True,36.136335,-80.240962
+INT,nearby,Cook Out,fast_food_restaurant,1164,overture,0.9902192950248718,,True,36.137348,-80.24125
+INT,nearby,Thai Thani,restaurant,1177,overture,0.5296232104301453,,True,36.136466,-80.211781
+INT,nearby,Arigato Japanese Restaurant of Grensboro Nc,restaurant,1202,overture,0.7037590742111206,,True,36.14732,-80.238656
+INT,nearby,Kristy Fried Chicken,restaurant,1217,overture,0.9438626766204834,,True,36.12334,-80.232703
+INT,nearby,Quiet Corner Sports Bar,bar,1246,overture,0.9902192950248718,,True,36.125567,-80.235147
+INT,nearby,Jaye's Lounge,bar,1253,overture,0.65,,True,36.123553,-80.233323
+INT,nearby,Bojangles' Famous Chicken 'n Biscuits,fast_food_restaurant,1284,overture,0.77,,True,36.132738,-80.241523
+INT,nearby,American Deli,casual_eatery,1310,overture,0.9902192950248718,,True,36.132693,-80.241806
+INT,nearby,Food Truck Depot,restaurant,1322,overture,0.9727493524551392,,True,36.122265,-80.233222
+INT,nearby,Dirty Fries,restaurant,1335,overture,0.9199122190475464,,True,36.122039,-80.233203
+INT,nearby,"Winston Salem, NC",fast_food_restaurant,1338,overture,0.8,,True,36.132587,-80.2421
+INT,nearby,The Sweet Truth Bakery & Catering,casual_eatery,1341,overture,0.8965000000000001,,True,36.124285,-80.234861
+INT,nearby,Island Vibez,restaurant,1350,overture,0.77,,True,36.12192,-80.233308
+INT,nearby,McDonald's,fast_food,1368,osm+overture,0.9902192950248718,Mo-Su 05:00-24:00,True,36.137126,-80.243531
+INT,nearby,Deweys Bakery - Reynolda Manor,casual_eatery,1406,overture,0.77,,True,36.132163,-80.2427
+INT,nearby,Peanut House,fast_food_restaurant,1412,overture,0.9596138000488281,,True,36.131495,-80.242391
+INT,nearby,Moravian Cookie Shop,casual_eatery,1426,overture,0.55,,True,36.132445,-80.243081
+INT,nearby,Mo's Chicken and Grocery 2 Go,restaurant,1447,overture,0.999632814526558,,True,36.131368,-80.242741
+INT,nearby,Krispy Kreme,casual_eatery,1466,overture,0.9199122190475464,,True,36.122795,-80.235511
+INT,nearby,Vic's Place,restaurant,1471,overture,0.8265519738197327,,True,36.12855,-80.24123
+EYF,nearby,Cape Fear Distillery,distillery,943,overture,0.9199122190475464,,True,34.604877,-78.58888
+EYF,nearby,Cape Fear Vineyard and Winery,winery,957,overture,0.9869092106819153,,True,34.605778,-78.588559
+3W6,walkable,Hunt Brothers Pizza,restaurant,745,overture,0.9568740725517273,,True,34.541507,-78.786131
+3W6,nearby,Dove's Barbecue & Grill,restaurant,945,overture,0.9532211422920227,,True,34.549585,-78.784477
+3W6,nearby,Diamond Dave's Grill,casual_eatery,1013,overture,0.9529091715812683,,True,34.538722,-78.788016
+3W6,nearby,Botanas Locas EL DEAH,restaurant,1018,overture,0.9199122190475464,,True,34.53917,-78.788334
+3W6,nearby,China Town,restaurant,1041,overture,0.6266367435455322,,True,34.539595,-78.788817
+3W6,nearby,Over Yonder,coffee_shop,1071,overture,0.9199122190475464,,True,34.538732,-78.788737
+3W6,nearby,Hardee's,fast_food_restaurant,1085,overture,0.9699962139129639,,True,34.551325,-78.784053
+3W6,nearby,Aunt B’s,restaurant,1088,overture,0.9843779683113099,,True,34.538557,-78.788829
+3W6,nearby,El Torito Restaurant of Bladenboro,restaurant,1105,overture,0.9199122190475464,,True,34.538566,-78.789044
+3W6,nearby,Pizza Palace,restaurant,1127,overture,0.9565095901489258,,True,34.540749,-78.790203
+3W6,nearby,Subway,casual_eatery,1129,overture,0.9531283974647522,,True,34.551264,-78.785078
+DPL,nearby,Kachy's Raspados,coffee_shop,1177,overture,0.5335112810134888,,True,35.002237,-77.969018
+W63,walkable,Whiskey Wine BBQ,restaurant,348,overture,0.26480618119239807,,False,36.600467,-78.552249
+W63,walkable,Michelle's Home Cooking Cafe,cafe,508,overture,0.9439563751220703,,True,36.603836,-78.561895
+N63,walkable,Younts Wine Farm,winery,377,overture,0.7786029577255249,,True,36.305128,-80.146614
+N63,walkable,Tacotime Meadowlake,fast_food_restaurant,724,overture,0.9696252346038818,,True,36.304136,-80.141575
+N63,nearby,Main Street Diner & Dairy Bar,restaurant,833,osm+overture,0.9199122190475464,,True,36.297502,-80.141924
+N63,nearby,Oma's Coffee Shop,cafe,894,osm+overture,0.9583381414413452,,True,36.296736,-80.141829
+N63,nearby,The Cove Nutrition,smoothie_juice_bar,980,overture,0.8523505330085754,,True,36.296135,-80.141215
+N63,nearby,1889 Taphouse,bar,983,overture,0.9583381414413452,,True,36.295892,-80.141446
+N63,nearby,El Cabo Mexican Restaurant,restaurant,1018,osm+overture,0.9730177521705627,,True,36.295413,-80.141505
+N63,nearby,Ink & Beans Coffee Shop,coffee_shop,1046,overture,0.77,,True,36.295086,-80.14148
+N63,nearby,The Milk Bar,restaurant,1049,osm+overture,0.77,,True,36.294726,-80.141965
+N63,nearby,Sam's Pizza Etc,restaurant,1054,osm+overture,0.9576898217201233,,True,36.294941,-80.14156
+N63,nearby,Creations Coffee Company,coffee_shop,1104,overture,0.9199122190475464,,True,36.294018,-80.142113
+N63,nearby,McDonald's,fast_food,1361,osm+overture,0.9596138000488281,,True,36.312187,-80.139951
+N63,nearby,Bojangles',fast_food,1394,osm+overture,0.9839367866516113,,True,36.312718,-80.140183
+N63,nearby,Red Rooster,restaurant,1405,osm+overture,0.9532211422920227,,True,36.31173,-80.138582
+N63,nearby,Dunkin' Donuts,coffee_shop,1465,overture,0.974125,,True,36.312944,-80.139259
+N63,nearby,Hardee's,fast_food,1497,osm+overture,0.9631619453430176,,True,36.312848,-80.138565
+CQW,walkable,Bill's BBQ,restaurant,768,overture,0.9199122190475464,,True,34.705983,-79.957807
+DLC,walkable,Raise the Roost,restaurant,778,overture,1.0,,True,34.44418,-79.37427
+DLC,nearby,Burger King,fast_food,988,osm+overture,0.9933089017868042,Mo-Th 06:00-22:00; Fr 06:00-23:00; Sa-Su 06:00-22:00,True,34.44132,-79.372777
+DLC,nearby,B C Steak & BBQ,restaurant,1094,osm+overture,0.9988510841131211,,True,34.440159,-79.372224
+DLC,nearby,Sunny SideUp Bistro,restaurant,1213,overture,0.9199122190475464,,True,34.439022,-79.372079
+DLC,nearby,Dunkin',coffee_shop,1216,overture,0.9568740725517273,,True,34.438841,-79.371207
+DLC,nearby,Huddle House,restaurant,1223,osm+overture,0.9999814261317254,,True,34.438714,-79.370691
+DLC,nearby,Waffle House,restaurant,1226,osm+overture,0.9758046269416809,24/7,True,34.438792,-79.371473
+DLC,nearby,Yum Yum's Hibachi,restaurant,1233,overture,0.8754164221882821,,True,34.438804,-79.371927
+DLC,nearby,Cook Out,fast_food,1275,osm+overture,0.9885806441307068,,True,34.438208,-79.370384
+DLC,nearby,Shoney's,restaurant,1275,overture,0.77,,True,34.438191,-79.37018
+DLC,nearby,Taco Bell,fast_food,1307,osm+overture,0.9455465078353882,09:00-01:00,True,34.438011,-79.37123
+DLC,nearby,Popeyes,fast_food,1313,osm+overture,0.9949263334274292,10:00-22:00,True,34.437852,-79.370218
+DLC,nearby,Starbucks SC Dillon,coffee_shop,1318,overture,0.9722161889076233,,True,34.437903,-79.37113
+DLC,nearby,Starbucks,cafe,1350,osm,,,True,34.43761,-79.371109
+DLC,nearby,Zaxby's,fast_food,1383,osm+overture,0.77,Mo-Th 10:00-22:00; Fr-Sa 10:00-23:00; Su 10:00-22:00,True,34.437201,-79.369889
+DLC,nearby,Wendy's,fast_food,1433,osm+overture,0.9743849635124207,09:00-22:00,True,34.436743,-79.369713
+DLC,nearby,Firehouse Subs,casual_eatery,1489,overture,0.9749269485473633,,True,34.436371,-79.371345
+RUQ,nearby,Taqueria Lucero,restaurant,1059,overture,0.9199122190475464,,True,35.638334,-80.513154
+RUQ,nearby,Taqueria La Casita,restaurant,1092,overture,0.77,,True,35.640116,-80.510517
+RUQ,nearby,El Solesito,restaurant,1125,overture,0.9199122190475464,,True,35.638665,-80.529015
+RUQ,nearby,Tacos Guadalajara,fast_food,1139,osm,,,True,35.641588,-80.508853
+RUQ,nearby,Taqueria El Centenario,restaurant,1147,overture,0.9199122190475464,,True,35.642013,-80.508526
+RUQ,nearby,Frutas Locas 2 Ice Cream,casual_eatery,1168,overture,0.77,,True,35.642125,-80.508227
+RUQ,nearby,Mi Salvador Bakery,casual_eatery,1213,overture,0.9316061711311341,,True,35.643116,-80.507305
+RUQ,nearby,Fleming Candy Co,casual_eatery,1476,overture,0.9199122190475464,,True,35.632618,-80.519818
+ISO,nearby,Aries Country Diner,restaurant,1156,overture,0.9199122190475464,,True,35.332131,-77.635459
+MTV,walkable,Simply Suzanne's Cafe,cafe,411,overture,0.9849802851676941,,True,36.63119,-80.015359
+ETC,walkable,33 Grill and Oyster Bar,restaurant,705,overture,0.77,,True,35.933411,-77.552707
+JQF,nearby,Bone Fish,restaurant,856,overture,0.7620357871055603,,True,35.371887,-80.71703
+JQF,nearby,Panera Bread,fast_food,858,osm+overture,0.9902192950248718,Mo-Sa 06:00-21:00; Su 07:00-21:00,True,35.372247,-80.718269
+JQF,nearby,Chick-fil-A,fast_food,886,osm+overture,0.9902192950248718,Mo-Fr 06:00-22:00; Sa 06:30-22:00; Su off,True,35.371732,-80.717516
+JQF,nearby,Walmart Bakery,casual_eatery,905,overture,0.65,,True,35.377754,-80.724159
+JQF,nearby,Krispy Kreme,fast_food,923,osm+overture,0.9902192950248718,,True,35.371233,-80.716893
+JQF,nearby,Cinnabon,restaurant,940,overture,0.85,,True,35.371818,-80.719242
+JQF,nearby,Cold Stone Creamery,casual_eatery,953,overture,0.8,,True,35.371871,-80.719665
+JQF,nearby,Red Lobster,restaurant,954,osm+overture,0.9850363731384277,Su-Th 11:00-22:00; Fr-Sa 11:00-23:00,True,35.370775,-80.715806
+JQF,nearby,BLU Beach Bar & Grill,bar,955,overture,0.821535050868988,,True,35.372067,-80.708609
+JQF,nearby,The Crazy Mason Milkshake Bar,casual_eatery,956,overture,0.994547615647316,,True,35.379917,-80.724863
+JQF,nearby,Subway,casual_eatery,978,overture,0.9760689735412598,,True,35.378003,-80.725028
+JQF,nearby,Olive Garden,restaurant,980,osm+overture,0.9902192950248718,Su-Th 11:00-22:00; Fr-Sa 11:00-23:00,True,35.37049,-80.715291
+JQF,nearby,Jimmy John's,fast_food,987,osm+overture,0.9855680465698242,,True,35.373145,-80.722236
+JQF,nearby,The Peppers,restaurant,987,osm+overture,0.77,,True,35.373523,-80.722642
+JQF,nearby,sweetFrog Premium Frozen Yogurt,casual_eatery,989,overture,0.9683758616447449,,True,35.37331,-80.722457
+JQF,nearby,Steak 'n Shake,fast_food_restaurant,995,overture,0.8,,True,35.370701,-80.717506
+JQF,nearby,Ace No. 3,restaurant,1007,osm+overture,0.9199122190475464,,True,35.37366,-80.723075
+JQF,nearby,Crafty Crab Concord,restaurant,1007,osm+overture,0.77,,True,35.375113,-80.724216
+JQF,nearby,Twenty-six Acres Brewing Company,brewery,1022,overture,0.9199122190475464,,True,35.388422,-80.723178
+JQF,nearby,26 Acres Brewery,bar,1033,osm,,,True,35.389785,-80.722625
+JQF,nearby,Foster's Grille,restaurant,1033,overture,0.9199122190475464,,True,35.373474,-80.723255
+JQF,nearby,Shake Shack,restaurant,1040,osm+overture,0.9968569877147675,Su-Th 10:00-23:00; Fr-Sa 10:00-00:00,True,35.370371,-80.717899
+JQF,nearby,TGI Fridays,restaurant,1040,osm+overture,0.24825982749462128,,True,35.370488,-80.71832
+JQF,nearby,On The Border Mexican Grill & Cantina,restaurant,1052,overture,0.9902192950248718,,True,35.369858,-80.715599
+JQF,nearby,Mac's Speed Shop,restaurant,1069,osm+overture,0.9199122190475464,Su-We 11:00-22:00; Th-Sa 11:00-23:00,True,35.369968,-80.71734
+JQF,nearby,Steak 'n Shake,fast_food,1090,osm+overture,0.9902192950248718,Mo-Su 10:00-00:00,True,35.372159,-80.722628
+JQF,nearby,Razoo's,restaurant,1094,osm+overture,0.9722161889076233,Su-Th 11:00-22:00; Fr-Sa 11:00-23:00,True,35.369616,-80.716669
+JQF,nearby,On The Border,restaurant,1105,osm+overture,0.9438626766204834,,True,35.369442,-80.716149
+JQF,nearby,Freddy's,fast_food,1116,osm+overture,0.9910364151000977,Su-Th 10:30-22:00; Fr-Sa 10:30-23:00,True,35.374361,-80.725088
+JQF,nearby,Biryani Pot Indian Cuisine,restaurant,1137,osm+overture,0.9902192950248718,"Mo-Th 11:30-14:30,17:30-12:00, Fr 11:30-14:30,14:30-22:30, Sa 11:30-15:00,17:30-22:30, Su 11:30-15:00,17:30-21:30",True,35.374571,-80.725496
+JQF,nearby,Chicken Salad Chick of Concord,cafe,1142,overture,0.85,,True,35.379733,-80.726929
+JQF,nearby,Aroma Indian Cuisine,restaurant,1152,overture,0.77,,True,35.374704,-80.725752
+JQF,nearby,Texas Roadhouse,restaurant,1165,osm+overture,0.9902192950248718,Su 11:00-22:00; Mo-Th 15:30-22:00; Fr-Sa 12:00-23:00,True,35.368983,-80.711875
+JQF,nearby,Rocky Mountain Chocolate Factory,casual_eatery,1175,overture,0.77,,True,35.372942,-80.724737
+JQF,nearby,Burger King,fast_food,1176,osm,,Mo-Th 06:00-22:00; Fr-Sa 06:00-21:00; Su 06:00-22:00,True,35.373191,-80.724971
+JQF,nearby,Yama Sushi & Grill,restaurant,1176,overture,0.77,,True,35.3745,-80.725928
+JQF,nearby,BJ's,restaurant,1178,osm+overture,0.9998257444441319,Mo-Sa 11:00-00:00; Su 11:00-23:00,True,35.370195,-80.721063
+JQF,nearby,Bonefish Grill,restaurant,1187,osm+overture,0.9943749904632568,Mo-Th 11:00-22:00; Fr-Sa 11:00-23:00; Su 11:00-21:00,True,35.37057,-80.72195
+JQF,nearby,Outback Steakhouse,restaurant,1197,osm+overture,0.9946725964546204,Su-Th 11:00-22:00; Fr-Sa 11:00-23:00,True,35.370979,-80.722772
+JQF,nearby,Chipotle,fast_food,1198,osm,,Mo-Su 10:45-23:00,True,35.371129,-80.723012
+JQF,nearby,Joe Muggs Coffee,coffee_shop,1218,overture,0.77,,True,35.369934,-80.721379
+JQF,nearby,Jim 'N Nick's,restaurant,1229,osm+overture,0.9902192950248718,Su-Th 11:00-21:00; Fr-Sa 11:00-22:00,True,35.36838,-80.712032
+JQF,nearby,Twin Peaks,restaurant,1236,osm+overture,0.9902192950248718,,True,35.373638,-80.726103
+JQF,nearby,Cookie Dough Bliss & Creamery,casual_eatery,1240,overture,0.9512153267860413,,True,35.374795,-80.726875
+JQF,nearby,Green Leaf's Beyond Great Salads,restaurant,1243,overture,0.55,,True,35.369999,-80.722009
+JQF,nearby,Hissho Sushi,restaurant,1265,overture,0.7024651169776917,,True,35.369035,-80.720437
+JQF,nearby,The Nutty Bavarian at Concord Mills,restaurant,1267,overture,0.9319459795951843,,True,35.368861,-80.720051
+JQF,nearby,Waffle House,restaurant,1269,osm+overture,0.9917900562286377,24/7,True,35.368553,-80.709513
+JQF,nearby,Zaxby's,fast_food,1271,osm+overture,0.9902192950248718,Mo-Su 10:30-22:00,True,35.368077,-80.711516
+JQF,nearby,Alabama Grill,restaurant,1284,overture,0.77,,True,35.370646,-80.723777
+JQF,nearby,The Cheesecake Factory,restaurant,1291,overture,0.3662329316139221,,False,35.36878,-80.72045
+JQF,nearby,Sweet Cloud,casual_eatery,1294,overture,0.32091039419174194,,False,35.370217,-80.723325
+JQF,nearby,Starbucks,cafe,1298,osm+overture,0.9999992875174433,Mo-Sa 09:00-20:00; Su 10:00-18:00,True,35.368837,-80.720782
+JQF,nearby,Dave & Buster's,restaurant,1300,osm,,"Su-Th 11:00-24:00, Fr,Sa 11:00-01:00",True,35.370951,-80.724423
+JQF,nearby,Yogurt Mountain,casual_eatery,1303,overture,0.9583381414413452,,True,35.369661,-80.722582
+JQF,nearby,Pepper Palace Concord Mills Mall,food_and_drink,1307,overture,0.6911278367042542,,True,35.370351,-80.723737
+JQF,nearby,Rocky Mountain Chocolate Factory,casual_eatery,1314,overture,0.9199122190475464,,True,35.36816,-80.719283
+JQF,nearby,Jamba,fast_food,1323,osm,,,True,35.368169,-80.719608
+JQF,nearby,Poke N' Ramen,restaurant,1326,osm+overture,0.9199122190475464,,True,35.369723,-80.723116
+JQF,nearby,Auntie Anne's,fast_food,1333,osm+overture,0.9906381368637085,,True,35.368125,-80.719786
+JQF,nearby,Cook Out,fast_food,1334,osm+overture,0.9902192950248718,,True,35.367555,-80.711186
+JQF,nearby,Splash,restaurant,1334,overture,0.77,,True,35.369535,-80.722946
+JQF,nearby,Parry's Pizzeria & Bar,restaurant,1335,overture,0.77,,True,35.374761,-80.728
+JQF,nearby,Sonny's BBQ,restaurant,1339,osm+overture,0.9927318692207336,Su-Sa 11:00-21:00,True,35.36729,-80.712839
+JQF,nearby,Mrs Rich's,fast_food_restaurant,1339,overture,0.77,,True,35.369028,-80.722117
+JQF,nearby,South Philly Steaks & Fries,restaurant,1340,overture,0.7502937912940979,,True,35.369683,-80.723311
+JQF,nearby,Loco Dessert Bar,casual_eatery,1342,overture,0.77,,True,35.370068,-80.72393
+JQF,nearby,Great American Cookies,casual_eatery,1347,overture,0.9199122190475464,,True,35.367988,-80.719761
+JQF,nearby,Charanda Mexican Grill and Cantina,restaurant,1349,osm+overture,0.9257636070251465,,True,35.372574,-80.726758
+JQF,nearby,McAlister's Deli,restaurant,1351,osm+overture,0.9902192950248718,"Su-Th 10:00-21:00; Fr,Sa 10:00-22:00",True,35.373882,-80.727709
+JQF,nearby,South Philly Steak & Fries,fast_food,1355,osm+overture,0.9556217193603516,,True,35.369514,-80.723317
+JQF,nearby,Burger King,fast_food,1360,osm+overture,0.9988178759813309,Mo 11:00-20:00; Tu-Sa 11:00-21:00; Su 11:00-18:00,True,35.369628,-80.723575
+JQF,nearby,Ichiban Buffet Sushi & Hibachi,restaurant,1360,overture,0.9199122190475464,,True,35.372779,-80.72706
+JQF,nearby,Komma Tea,cafe,1363,osm,,Mo-Sa 10:00-20:00; Su 11:00-18:00,True,35.368115,-80.720581
+JQF,nearby,"World Of Knowledge, Llc",restaurant,1363,overture,0.95,,True,35.373065,-80.727313
+JQF,nearby,Latte Factory,coffee_shop,1365,overture,0.77,,True,35.369354,-80.723231
+JQF,nearby,Sonic,fast_food,1367,osm+overture,0.9902192950248718,Mo-Th 09:00-01:00; Fr-Sa 09:00-02:00; Su 09:00-01:00,True,35.367339,-80.710681
+JQF,nearby,Dippin' Dots,casual_eatery,1367,overture,0.9493293166160583,,True,35.37056,-80.724991
+JQF,nearby,La Bella Dora Pâtisserie,casual_eatery,1371,overture,0.77,,True,35.368767,-80.722282
+JQF,nearby,Firehouse Subs,fast_food,1373,osm+overture,0.9556217193603516,Mo-Sa 10:00-21:00; Su 11:00-18:00,True,35.369374,-80.723418
+JQF,nearby,Tailored Smoke Cigar Lounge,bar,1376,osm+overture,0.9902192950248718,Su-Tu 13:00-23:00; We-Th 13:00-24:00; Fr-Sa 13:00-26:00,True,35.373283,-80.727637
+JQF,nearby,Dairy Queen,casual_eatery,1389,overture,0.77,,True,35.36796,-80.720867
+JQF,nearby,McDonald's,fast_food,1390,osm+overture,0.9902192950248718,Mo-Th 05:00-24:00; Fr-Sa 05:00-01:00; Su 05:00-24:00,True,35.366882,-80.712298
+JQF,nearby,Waffle House,restaurant,1393,overture,0.8,,True,35.37943,-80.69763
+JQF,nearby,Cinnabon,fast_food,1395,osm+overture,0.9838213920593262,,True,35.370543,-80.725414
+JQF,nearby,Famous Toastery,restaurant,1402,osm+overture,0.9199122190475464,Mo-Su 07:00-15:00,True,35.374993,-80.728893
+JQF,nearby,Taco Bell,fast_food,1415,osm+overture,0.9902192950248718,,True,35.366994,-80.710221
+JQF,nearby,Green Leaf's & Bananas,restaurant,1418,overture,0.9529968500137329,,True,35.369805,-80.724835
+JQF,nearby,CAVA,restaurant,1425,overture,0.9902192950248718,,True,35.374511,-80.728945
+JQF,nearby,PDQ,fast_food,1433,osm+overture,0.9902192950248718,Mo-Su 11:00-22:00; PH off,True,35.374024,-80.728792
+JQF,nearby,Auntie Anne's,fast_food,1435,osm+overture,0.9822635054588318,,True,35.37008,-80.725467
+JQF,nearby,Komima Tea,cafe,1439,osm,,,True,35.36945,-80.724685
+JQF,nearby,Ruby Tuesday,restaurant,1439,osm+overture,0.9902192950248718,,True,35.366571,-80.711261
+JQF,nearby,Jack in the Box,fast_food_restaurant,1452,overture,1.0,,True,35.36625,-80.713033
+JQF,nearby,Popeyes Louisiana Kitchen,restaurant,1453,overture,0.9988454566022754,,True,35.368159,-80.722783
+JQF,nearby,Cold Stone Creamery,casual_eatery,1455,overture,0.9676950573921204,,True,35.369495,-80.725025
+JQF,nearby,Jason's Deli,restaurant,1456,osm+overture,0.9932476282119751,Mo-Su 10:00-22:00,True,35.375142,-80.729596
+JQF,nearby,Starbucks,cafe,1471,osm+overture,0.9902192950248718,,True,35.366661,-80.709418
+JQF,nearby,Cracker Barrel,restaurant,1481,osm+overture,0.9887329339981079,Su-Mo 07:00-21:00; Tu 07:00-18:45; We-Th 07:00-21:00; Fr-Sa 07:00-22:00,True,35.366005,-80.71285
+JQF,nearby,Jack in the Box,fast_food,1481,osm+overture,0.9624779224395752,,True,35.366234,-80.710994
+JQF,nearby,Five Guys,restaurant,1485,overture,0.9902192950248718,,True,35.366526,-80.709444
+JQF,nearby,Silverlake Ramen,restaurant,1487,osm+overture,0.9902192950248718,Mo-Su 11:30-21:00,True,35.37518,-80.729963
+EQY,walkable,Qems,casual_eatery,418,overture,0.4297381341457367,,False,35.017689,-80.625483
+EQY,nearby,Coca-Cola Bottling Company Consolidated,food_and_drink,1233,overture,0.9199122190475464,,True,35.020337,-80.635354
+PGV,on-field,First Class Bistro,restaurant,4,overture,0.9199122190475464,,True,35.633712,-77.381374
+PGV,on-field,Ronaldo's Fly By Eatery,fast_food_restaurant,223,overture,0.77,,True,35.631271,-77.381988
+PGV,walkable,Hardee's,fast_food,332,osm+overture,0.9199122190475464,,True,35.633106,-77.377812
+PGV,nearby,Jamaican Backyard Grill,restaurant,823,overture,0.5749234557151794,,True,35.632362,-77.372463
+PGV,nearby,MICHAEL RAY'S KITCHEN,restaurant,917,osm+overture,0.9902192950248718,,True,35.630285,-77.372118
+PGV,nearby,Doggone Cafe,restaurant,962,overture,0.77,,True,35.629187,-77.372189
+PGV,nearby,Vi's Kitchen Restaurant,restaurant,1169,overture,0.9609202992916107,,True,35.638208,-77.369696
+PGV,nearby,PCI Auctions Greenville,restaurant,1237,osm,,,True,35.635126,-77.367826
+PGV,nearby,Los tres potrillos mexican restaurant,restaurant,1417,overture,0.9199122190475464,,True,35.644394,-77.390024
+MAO,walkable,Cook Out,fast_food_restaurant,785,overture,0.8,,True,34.186862,-79.34205
+MAO,nearby,Lester's Country Kitchen,restaurant,814,overture,0.55,,True,34.187927,-79.341492
+MAO,nearby,Taco Bell,fast_food_restaurant,829,overture,0.9788447022438049,,True,34.186655,-79.342739
+MAO,nearby,Walmart Bakery,casual_eatery,924,overture,0.9199122190475464,,True,34.184082,-79.344788
+MAO,nearby,Subway,fast_food,955,osm+overture,0.8798940300941468,Mo-Th 09:00-21:00; Fr-Sa 09:00-22:00; Su 09:00-21:00,True,34.183087,-79.345184
+05N,nearby,Harvest Time Foods,casual_eatery,1400,overture,0.9596138000488281,,True,35.476026,-77.36926
+OAJ,on-field,Carolina's Finest Lounge & Grill,restaurant,13,overture,0.9199122190475464,,True,34.82907,-77.60691
+14A,nearby,Domino's,restaurant,1079,overture,0.9438626766204834,,True,35.605094,-80.904531
+14A,nearby,Bagel Bin & Deli Mooresville,casual_eatery,1250,overture,0.8629964244365692,,True,35.603061,-80.895644
+14A,nearby,ZENSHI Handcrafted Sushi,restaurant,1264,overture,0.9199122190475464,,True,35.603095,-80.89498
+14A,nearby,Aroma Indian Grill & Bar,restaurant,1274,osm+overture,0.77,Su-Th 11:30-21:30; Fr-Sa 11:30-22:30,True,35.60274,-80.896091
+14A,nearby,Jack the Dipper Ice Cream and Coffee House,coffee_shop,1277,overture,0.9633074998855591,,True,35.602816,-80.89559
+14A,nearby,Starbucks,cafe,1279,osm+overture,0.953403115272522,,True,35.60291,-80.895135
+14A,nearby,Jeremiah's Italian Ice,casual_eatery,1299,overture,0.9199122190475464,,True,35.602731,-80.895116
+14A,nearby,Subway,fast_food,1318,osm+overture,0.8965000000000001,,True,35.602715,-80.894497
+14A,nearby,Sandy Feet Investments Inc,restaurant,1365,overture,0.5,,True,35.602291,-80.894421
+14A,nearby,Casey's Homemade Goods,casual_eatery,1367,overture,0.2628314793109894,,False,35.6135,-80.91455
+14A,nearby,Fratelli's Pizza-rant,restaurant,1367,overture,0.77,,True,35.602169,-80.89478
+14A,nearby,Margaritas,restaurant,1386,osm+overture,0.9902192950248718,,True,35.602049,-80.894561
+14A,nearby,Big Daddy's,restaurant,1468,osm+overture,0.9813855886459351,,True,35.604001,-80.910213
+6J7,nearby,Grandma's Old Fashion Dumplings,restaurant,1313,overture,0.77,,True,34.273581,-79.917036
+MWK,walkable,The Updraft Kitchen,restaurant,395,overture,0.77,,True,36.464367,-80.55557
+MWK,walkable,The Updraft Kitchen,restaurant,514,overture,0.6551352143287659,,True,36.456839,-80.554422
+MWK,nearby,EL REGIO Mexican Restaurant,restaurant,1320,overture,0.8223410248756409,,True,36.469418,-80.542362
+FLO,on-field,Liljazzis Cafe & Salads,restaurant,16,overture,0.95,,True,34.193086,-79.728335
+FLO,nearby,Treasure City Entertainment Complex,bar,1393,overture,0.3126404285430908,,False,34.19874,-79.714941
+5J9,nearby,R&J Seafood LLC,restaurant,877,overture,0.9580962586402894,,True,34.094552,-78.875006
+ZEF,walkable,Hurt Estate Vineyard,winery,628,overture,0.6040489673614502,,True,36.27579,-80.78139
+CLT,walkable,Hal's Bar & Grille,bar,189,overture,0.77,,True,35.212865,-80.953423
+CLT,walkable,Cinnabon,fast_food_restaurant,384,overture,0.85,,True,35.21455,-80.94749
+CLT,walkable,Pret A Manger,coffee_shop,392,overture,0.9281342029571533,,True,35.214409,-80.947337
+CLT,walkable,Barbum In Charlotte,alcoholic_beverage_venue,762,overture,0.77,,True,35.217955,-80.945354
+CLT,walkable,Charlotte Douglas Airport US Airways First Class Lounge,lounge,777,overture,0.9722161889076233,,True,35.218172,-80.945379
+CLT,walkable,Red Star Lounge,bar,784,osm+overture,0.9722161889076233,,True,35.218119,-80.94521
+CLT,walkable,Bojangles',fast_food,794,osm+overture,0.9199122190475464,,True,35.218448,-80.945466
+CLT,nearby,Midwood Smokehouse,restaurant,822,osm+overture,0.77,,True,35.218526,-80.945126
+CLT,nearby,Auntie Anne's,casual_eatery,835,overture,0.9999495661199093,,True,35.220234,-80.948201
+CLT,nearby,Pino Gelato,casual_eatery,849,overture,0.5704745650291443,,True,35.220217,-80.947745
+CLT,nearby,Wendy's,fast_food,856,osm+overture,0.9999949937909841,06:00-22:00,True,35.220327,-80.947859
+CLT,nearby,Phipps Bistro,fast_food,864,osm+overture,0.77,,True,35.220179,-80.94722
+CLT,nearby,Ciao Gourmet Market,casual_eatery,867,overture,0.9976693480312824,,True,35.220298,-80.947473
+CLT,nearby,The Taproom,restaurant,880,overture,0.9700258374214172,,True,35.220243,-80.94699
+CLT,nearby,Pouch of Douglas,restaurant,884,overture,0.77,,True,35.220362,-80.947186
+CLT,nearby,The Summerhouse,restaurant,893,osm+overture,0.77,,True,35.219297,-80.944995
+CLT,nearby,Cottonwood Ales,bar,897,overture,0.77,,True,35.219417,-80.945107
+CLT,nearby,The Olde Mecklenburg Brewery,brewery,899,overture,0.9898766618967056,,True,35.22066,-80.947598
+CLT,nearby,Starbucks,cafe,932,osm,,,True,35.220454,-80.946264
+CLT,nearby,1897 Market,restaurant,962,osm+overture,0.9801470637321472,,True,35.220073,-80.944967
+CLT,nearby,Smoothie Factory,smoothie_juice_bar,972,overture,0.77,,True,35.220328,-80.945206
+CLT,nearby,Grand Caymanian,bar,979,overture,0.7755732536315918,,True,35.22013,-80.944746
+CLT,nearby,Red Mango,casual_eatery,981,overture,0.9616702198982239,,True,35.220328,-80.945034
+CLT,nearby,Beatrix Market,fast_food,982,osm,,,True,35.218064,-80.942369
+CLT,nearby,The Waterman Fish Bar,restaurant,991,osm+overture,0.3163279891014099,,True,35.218308,-80.942456
+CLT,nearby,Starbucks,cafe,1010,osm+overture,0.8703756928443909,,True,35.218629,-80.942478
+CLT,nearby,Grounded,restaurant,1011,overture,0.77,,True,35.22066,-80.945039
+CLT,nearby,PZA,fast_food,1014,osm,,,True,35.21876,-80.942539
+CLT,nearby,Starbucks,cafe,1017,osm,,,True,35.22046,-80.94459
+CLT,nearby,First in Flight Bar,bar,1022,osm+overture,0.77,,True,35.220238,-80.944168
+CLT,nearby,Fresh Attractions,restaurant,1024,overture,0.9218626618385315,,True,35.218919,-80.942551
+CLT,nearby,The Club CLT,pub,1025,osm,,,True,35.221571,-80.946696
+CLT,nearby,Atrium Grand Piano,bar,1026,overture,0.77,,True,35.22015,-80.94397
+CLT,nearby,Cinnabon,fast_food_restaurant,1026,overture,0.85,,True,35.2077,-80.9423
+CLT,nearby,Chick-fil-A,fast_food,1032,osm+overture,0.9832183122634888,Mo-Sa 06:00-20:00; Su off,True,35.220472,-80.944333
+CLT,nearby,Wow Bao,fast_food,1038,osm+overture,0.77,,True,35.218883,-80.942333
+CLT,nearby,Cinnabon,fast_food,1045,osm+overture,0.9849066138267517,,True,35.220482,-80.944136
+CLT,nearby,Brioche Dorée,cafe,1049,overture,0.95,,True,35.220714,-80.944417
+CLT,nearby,Bad Daddy's Burger Bar,restaurant,1052,osm+overture,0.77,,True,35.219313,-80.942558
+CLT,nearby,Salsarita's Fresh Mexican Grille,restaurant,1063,osm+overture,0.77,,True,35.220496,-80.943829
+CLT,nearby,Minute Suites - CLT Atrium,lounge,1071,overture,0.9742831587791443,,True,35.220657,-80.94393
+CLT,nearby,Tequileria,restaurant,1074,osm+overture,0.9762583374977112,,True,35.220237,-80.943304
+CLT,nearby,Auntie Anne's,fast_food,1078,osm+overture,0.9795122742652893,,True,35.220501,-80.943592
+CLT,nearby,Dunkin,fast_food,1083,osm+overture,0.9493293166160583,24/7,True,35.220372,-80.943325
+CLT,nearby,The Crown Diner+Drinks,casual_eatery,1087,overture,0.77,,True,35.22239,-80.947354
+CLT,nearby,Charlotte Bistro,coffee_shop,1089,overture,0.9283671295642852,,True,35.220784,-80.943811
+CLT,nearby,NoDa Bar,cafe,1094,osm+overture,0.9943509590625763,,True,35.222622,-80.947946
+CLT,nearby,Wolfgang Puck Kiosk,restaurant,1111,overture,0.77,,True,35.220776,-80.94343
+CLT,nearby,Starbucks,cafe,1116,osm,,,True,35.222707,-80.947491
+CLT,nearby,Panera Bread,fast_food,1118,osm+overture,0.9609729647636414,05:30-22:00,True,35.222502,-80.946734
+CLT,nearby,Jamba,fast_food,1129,osm+overture,0.9900126457214355,08:00-19:00,True,35.220559,-80.942828
+CLT,nearby,Panda Express,fast_food_restaurant,1129,overture,0.85,,True,35.220982,-80.943416
+CLT,nearby,Rocky Mountain Chocolate Factory,casual_eatery,1133,overture,0.977504551410675,,True,35.220712,-80.942973
+CLT,nearby,The Bar at A24,bar,1142,overture,0.77,,True,35.222704,-80.946654
+CLT,nearby,Freshens,fast_food_restaurant,1158,overture,0.77,,True,35.219945,-80.941676
+CLT,nearby,Commonspace,cafe,1205,osm+overture,0.77,,True,35.220714,-80.941843
+CLT,nearby,Chick-fil-A,restaurant,1234,overture,0.5376316905021667,,True,35.220753,-80.941444
+CLT,nearby,Potbelly Sandwich Shop,casual_eatery,1240,overture,0.9199122190475464,,True,35.221109,-80.941768
+CLT,nearby,Auntie Anne's,fast_food,1241,osm+overture,0.9818618297576904,,True,35.22098,-80.941599
+CLT,nearby,Sambazon,fast_food,1246,osm+overture,0.9487939476966858,,True,35.220482,-80.940964
+CLT,nearby,Wicked Weed Brewing,bar,1248,osm+overture,0.9502654671669006,,True,35.220884,-80.941386
+CLT,nearby,Dylan's Candy Bar,casual_eatery,1251,overture,0.9100052118301392,,True,35.220779,-80.941215
+CLT,nearby,Sambazon Acai Bowls,restaurant,1252,overture,0.77,,True,35.220388,-80.940786
+CLT,nearby,Shake Shack Charlotte Douglas Gate D1,restaurant,1267,overture,0.9877387052774429,,True,35.220871,-80.94108
+CLT,nearby,Illy,coffee_shop,1267,overture,0.9199122190475464,,True,35.220604,-80.940796
+CLT,nearby,Bojangles',fast_food,1271,osm,,,True,35.221007,-80.941176
+CLT,nearby,Original Rum Bar and Grill,bar,1273,osm+overture,0.9902192950248718,,True,35.220806,-80.940918
+CLT,nearby,Teuileria,restaurant,1273,overture,0.77,,True,35.220492,-80.940588
+CLT,nearby,La Madeleine,cafe,1282,overture,0.77,,True,35.22,-80.94
+CLT,nearby,The Great American Bagel Bakery,cafe,1322,osm+overture,0.77,,True,35.220535,-80.93994
+CLT,nearby,Edy's Ice Cream,casual_eatery,1330,overture,0.77,,True,35.222047,-80.941547
+CLT,nearby,Starbucks,cafe,1339,osm,,,True,35.220847,-80.940003
+CLT,nearby,Dunkin',fast_food,1342,osm,,,True,35.224941,-80.948024
+CLT,nearby,Delta Sky Club,bar,1342,osm,,,True,35.22489,-80.947793
+CLT,nearby,Great Wagon Road Distilling Company,bar,1342,overture,0.77,,True,35.224836,-80.947534
+CLT,nearby,The Crown,restaurant,1357,osm,,,True,35.224905,-80.94721
+CLT,nearby,Einstein Bros. Bagels,fast_food,1365,osm+overture,0.77,07:30-15:00,True,35.222336,-80.941358
+CLT,nearby,Captain Jack's Tavern,bar,1378,osm+overture,0.9504592418670654,,True,35.222516,-80.941388
+CLT,nearby,Carolina Country Barbeque,restaurant,1394,overture,0.77,,True,35.220832,-80.939217
+CLT,nearby,Kirin Ichiban,restaurant,1462,overture,0.77,,True,35.223603,-80.941555
+CLT,nearby,Panera Bread,fast_food,1467,osm+overture,0.954,,True,35.222864,-80.940402
+CLT,nearby,Today,cafe,1481,overture,0.9263290297985077,,True,35.22286,-80.94017
+CLT,nearby,Whiskey River,restaurant,1495,osm+overture,0.9866460561752319,,True,35.223167,-80.940352
+W91,nearby,Beacon Seafood Pub,restaurant,1480,overture,0.9199122190475464,,True,37.101647,-79.612336
+W91,nearby,Portside Grill & Bar,restaurant,1486,overture,0.9199122190475464,,True,37.101446,-79.61233
+58J,walkable,Domino's Pizza,restaurant,675,overture,0.9199122190475464,,True,34.138176,-79.928038
+58J,nearby,Ultimate Subs,casual_eatery,981,overture,0.9583381414413452,,True,34.136592,-79.932
+58J,nearby,Durants Southern Style BBQ,restaurant,1005,overture,0.77,,True,34.13624,-79.932302
+58J,nearby,George's,restaurant,1248,osm,,,True,34.133844,-79.934811
+58J,nearby,George's Drive Thru Restaurant,restaurant,1254,overture,0.9722161889076233,,True,34.133988,-79.934902
+58J,nearby,Hardee's,fast_food,1403,osm+overture,0.988757312297821,,True,34.133872,-79.936519
+58J,nearby,Sub Shop,casual_eatery,1403,overture,0.8965000000000001,,True,34.133152,-79.936373
+52J,nearby,S & K Lounge,lounge,924,overture,0.9558188319206238,,True,34.237306,-80.230966
+52J,nearby,Sidepocket Sports Bar,bar,982,overture,0.77,,True,34.236103,-80.232663
+52J,nearby,Chinatown Express,restaurant,1124,overture,0.77,,True,34.23439,-80.235435
+52J,nearby,Corner Bar,bar,1146,osm+overture,0.9722161889076233,,True,34.234201,-80.235169
+52J,nearby,Laneys Pit Stop,restaurant,1177,osm+overture,0.9199122190475464,,True,34.233925,-80.235123
+52J,nearby,Happy China,restaurant,1270,osm+overture,0.9199122190475464,,True,34.233104,-80.23481
+ILM,on-field,Riverwalk Restaurant And Bar,bar,26,osm+overture,0.77,,True,34.26646,-77.909725
+ILM,on-field,Tailwind,restaurant,26,overture,0.9785546660423279,,True,34.266633,-77.910222
+ILM,on-field,Jimmy John's,fast_food,33,osm+overture,0.8,,True,34.266557,-77.909587
+ILM,on-field,Port City Java,coffee_shop,37,overture,0.77,,True,34.266193,-77.91015
+ILM,on-field,Radar Bar,bar,39,overture,0.7850372195243835,,True,34.266876,-77.910223
+ILM,on-field,Airport Restaurant Gift Shop and Lounge,restaurant,51,overture,0.77,,True,34.266865,-77.910394
+ILM,on-field,Satellite Bar at ILM,bar,73,overture,0.6714158654212952,,True,34.266547,-77.909149
+ILM,on-field,Dunkin',coffee_shop,81,overture,0.9199122190475464,,True,34.267103,-77.910592
+ILM,on-field,Scratch On 23rd,casual_eatery,795,overture,0.77,,True,34.269753,-77.91771
+ILM,on-field,Tailwind Flex Llc,restaurant,801,overture,0.95,,True,34.268834,-77.918224
+ILM,walkable,Champion Parcel,restaurant,696,overture,0.41818779706954956,,False,34.27428,-77.8876
+ILM,walkable,Granny Niece's Ice Cream,casual_eatery,771,overture,0.49450525641441345,,False,34.27081,-77.885178
+ILM,nearby,Rude Bwoys Jerk BBQ,restaurant,1231,overture,0.6332191228866577,,True,34.277529,-77.883293
+ILM,nearby,"CJ Commissary, Inc.",food_truck_stand,1394,overture,0.43431371450424194,,False,34.27437,-77.92505
+ILM,nearby,Tipsy Goat Bottles & Taps,bar,1448,overture,0.77,,True,34.274032,-77.925612
+ILM,nearby,Hardee's,fast_food_restaurant,1456,overture,0.9902192950248718,,True,34.273251,-77.925606
+ILM,nearby,Van Gogh Gurt,casual_eatery,1489,overture,0.9815484881401062,,True,34.254941,-77.918852
+OCW,walkable,McCabe's Classic Deli,casual_eatery,566,overture,0.8917557597160339,,True,35.56798,-77.053707
+OCW,nearby,East Coast Wings & Grill,restaurant,1355,overture,0.9655,,True,35.559963,-77.052561
+OCW,nearby,Pizza Inn,fast_food,1397,osm+overture,0.9917900562286377,,True,35.56393,-77.061669
+OCW,nearby,Slammin Sammy’s,restaurant,1398,overture,0.9199122190475464,,True,35.563031,-77.060671
+OCW,nearby,Arby's,fast_food,1424,osm+overture,0.9841756224632263,10:00-23:00,True,35.562051,-77.059764
+OCW,nearby,Slammin Sammy's Oyster Bar/Daddy Dave’s Sports Bar,bar,1431,overture,0.9199122190475464,,True,35.56023,-77.05633
+OCW,nearby,Boss Hog's Chicken & BBQ,restaurant,1459,overture,0.9475093483924866,,True,35.564167,-77.062759
+OCW,nearby,La Ribera,restaurant,1477,osm+overture,0.9905911087989807,,True,35.55972,-77.056159
+OCW,nearby,Boss Hog's Backyard BBQ,restaurant,1484,osm,,,True,35.564025,-77.062975
+OCW,nearby,KFC,fast_food,1493,osm+overture,0.9864453673362732,,True,35.563625,-77.062721
+OCW,nearby,Captain D's Seafood,restaurant,1497,overture,0.77,,True,35.564011,-77.063141
+OCW,nearby,Wendy's,fast_food,1498,osm+overture,0.9836922883987427,09:00-22:00,True,35.561589,-77.060368
+W90,walkable,New London Steak House,restaurant,655,overture,0.9902192950248718,,True,37.270676,-79.343187
+UZA,nearby,Outsiders Tavern,bar,983,overture,0.9902192950248718,,True,34.979064,-81.065376
+UZA,nearby,Garveys Sports Bar And Grill Llc,restaurant,1007,overture,0.95,,True,34.97884,-81.065452
+UZA,nearby,Ouzo's Pizza,restaurant,1018,osm+overture,0.9937916398048401,Tu-Th 11:00-21:00; Fr-Sa 11:00-21:30; Su 12:00-21:00,True,34.978975,-81.065911
+UZA,nearby,Happy City Cairo Cuisine Food truck,restaurant,1051,overture,0.77,,True,34.994487,-81.053385
+UZA,nearby,Hunt Brothers Pizza,restaurant,1082,overture,0.964084267616272,,True,34.977195,-81.062996
+UZA,nearby,Erb's Salsa,food_and_drink,1139,overture,0.9199122190475464,,True,34.996732,-81.060392
+UZA,nearby,Whisk-E Hollow Bakery,food_truck_stand,1144,overture,0.3130086660385132,,False,34.98453,-81.04725
+UZA,nearby,Tacos Dona Juanita,restaurant,1407,overture,0.9199122190475464,,True,34.975207,-81.052618
+AKH,nearby,Madhouse Fixer Upper,restaurant,1251,overture,0.7835668325424194,,True,35.206977,-81.141249
+AKH,nearby,Asuka Sushi & Hibachi,restaurant,1323,overture,0.77,,True,35.208384,-81.163796
+AKH,nearby,Pelican's SnoBalls,casual_eatery,1330,overture,0.77,,True,35.207478,-81.164745
+AKH,nearby,Soul Miner's Garden,restaurant,1338,overture,0.9199122190475464,,True,35.208517,-81.163874
+AKH,nearby,La Bolcita Del Pan Inc,restaurant,1343,overture,0.95,,True,35.208325,-81.16415
+AKH,nearby,Don Pedro Mexican Restaurant,restaurant,1359,overture,0.993396520614624,,True,35.208209,-81.164477
+AKH,nearby,Sunset Slush of Gaston County,casual_eatery,1365,overture,0.46490782499313354,,False,35.20811,-81.16466
+AKH,nearby,Mi Bella Honduras Restaurant,restaurant,1390,overture,0.9902192950248718,,True,35.209224,-81.163864
+AKH,nearby,Tino's,restaurant,1434,overture,0.9902192950248718,,True,35.209188,-81.164562
+NC2,nearby,Taco Bout It,restaurant,970,overture,0.5641877055168152,,True,35.92567,-81.18798
+NC2,nearby,Kristin Kakes & Goodies,casual_eatery,1104,overture,0.5557785034179688,,True,35.92168,-81.20141
+NC2,nearby,Oriental Cafe Chinese Restaurant,restaurant,1109,overture,0.9532211422920227,,True,35.921999,-81.19096
+NC2,nearby,Domino's,fast_food,1235,osm+overture,0.9670449495315552,Mo-Th 10:30-24:00; Fr-Sa 10:30-01:00; Su 10:30-24:00,True,35.921138,-81.189978
+NC2,nearby,Koto's,restaurant,1247,osm+overture,0.9540401697158813,,True,35.923117,-81.186621
+NC2,nearby,Giovanni's Pizza,restaurant,1359,overture,0.9628494381904602,,True,35.921361,-81.187126
+NC2,nearby,16/90 T'ville Scoops,casual_eatery,1362,overture,0.9501851797103882,,True,35.922273,-81.185848
+NC2,nearby,KFC,fast_food,1375,osm+overture,0.984803318977356,,True,35.921632,-81.186473
+NC2,nearby,Burger Basket,restaurant,1427,overture,0.9529091715812683,,True,35.921587,-81.185678
+NC2,nearby,Porky's BBQ,restaurant,1427,overture,0.77,,True,35.921124,-81.186307
+NC2,nearby,McDonald's,fast_food_restaurant,1446,overture,0.9744300246238708,,True,35.921694,-81.185242
+NC2,nearby,Village Inn Pizza,restaurant,1495,overture,0.9825379252433777,,True,35.920675,-81.185788
+LYH,walkable,Wendy's,fast_food,416,osm+overture,0.9931687116622925,09:00-22:00,True,37.326917,-79.191096
+LYH,walkable,Chili's,restaurant,520,osm+overture,0.9898880124092102,"Mo-Th,Su 11:00-22:00; Fr-Sa 11:00-24:00",True,37.334477,-79.1911
+LYH,walkable,Chug-A-Lugs,bar,652,osm,,,True,37.335826,-79.191203
+LYH,walkable,Taqueria Rosita,restaurant,659,overture,0.9574419856071472,,True,37.325048,-79.189604
+LYH,walkable,"Chelsity's Steak, Seafood And More... Llc",casual_eatery,663,overture,0.9199122190475464,,True,37.324042,-79.191794
+LYH,walkable,Bacon St. Bagels,restaurant,787,osm,,Mo-Su 07:00-14:00,True,37.323842,-79.189218
+LYH,nearby,Hunt Brothers Pizza,restaurant,989,overture,0.85,,True,37.337153,-79.211047
+LYH,nearby,68 Bubble Tea,cafe,1083,osm+overture,0.8593469262123108,,True,37.342727,-79.194437
+LYH,nearby,Yogurt Yeti,casual_eatery,1185,overture,0.9885,,True,37.343457,-79.193667
+LYH,nearby,La Carreta,restaurant,1221,osm+overture,0.9851468205451965,Mo-Th 11:00-22:00; Fr 11:00-22:30; Su 11:30-21:00,True,37.342272,-79.190557
+LYH,nearby,Suzaku Cafe,restaurant,1222,osm+overture,0.9902192950248718,,True,37.34251,-79.190909
+LYH,nearby,McAlister's Deli,restaurant,1263,osm+overture,0.9930528998374939,Mo-Su 10:30-21:00,True,37.343295,-79.191498
+LYH,nearby,Joe Bean's,cafe,1282,osm+overture,0.9199122190475464,Mo-Sa 06:00-19:00; Su 09:00-19:00; PH closed,True,37.318858,-79.189249
+LYH,nearby,Zaxby's,fast_food,1356,osm+overture,0.9902192950248718,"Mo-Th,Su 10:30-21:00; Fr-Sa 10:30-22:00",True,37.343918,-79.190779
+LYH,nearby,Logan's Roadhouse,restaurant,1366,overture,0.9889428615570068,,True,37.34359,-79.190008
+LYH,nearby,King House,restaurant,1388,osm+overture,0.9473077654838562,Tu-Su 16:30-21:30,True,37.318504,-79.187267
+LYH,nearby,Angus Mexican Grill & Cantina,restaurant,1397,overture,0.9902192950248718,,True,37.318372,-79.187371
+LYH,nearby,Mi Patron,restaurant,1406,overture,0.9199122190475464,,True,37.318379,-79.187117
+LYH,nearby,Sweet Eats & Foodie Finds,casual_eatery,1427,overture,0.8682892918586731,,True,37.318132,-79.18721
+LYH,nearby,LongHorn Steakhouse,restaurant,1431,osm+overture,0.9751483201980591,"Mo-Th,Su 11:00-22:00; Fr-Sa 11:00-23:00",True,37.344226,-79.189843
+LYH,nearby,Original Italian Pizza,restaurant,1439,overture,0.77,,True,37.317696,-79.188118
+HYW,walkable,Joann's Kitchen,restaurant,520,overture,0.9587438702583313,,True,33.836665,-79.123623
+HYW,walkable,Hunt Brothers Pizza,restaurant,527,overture,0.9568740725517273,,True,33.836795,-79.123578
+HYW,nearby,Krispy Krunchy Chicken,restaurant,1360,overture,0.9568740725517273,,True,33.835402,-79.136388
+EWN,on-field,Triple Play Oasis Llc,restaurant,20,overture,0.9895639926195144,,True,35.078737,-77.034874
+EWN,walkable,Wendy’s,fast_food_restaurant,342,overture,0.77,,True,35.080975,-77.03255
+EWN,walkable,Brew H2ouse LLC,cafe,370,overture,0.997739130616188,,True,35.078104,-77.030849
+EWN,walkable,Triple Play Restaurant & Sports Bar,bar,376,overture,0.9199122190475464,,True,35.081102,-77.032145
+EWN,walkable,BrÜtopia Brewing Company,brewery,391,overture,0.9993497418761254,,True,35.078299,-77.030587
+EWN,walkable,Coastal Sips,food_and_drink,393,overture,0.61319899559021,,True,35.078101,-77.030592
+EWN,walkable,Subway,fast_food,399,osm+overture,0.980089545249939,09:00-22:00,True,35.081849,-77.033008
+EWN,walkable,Domino's,fast_food,437,osm+overture,0.980989396572113,Mo-Th 10:00-24:00; Fr-Sa 10:00-01:00; Su 10:00-24:00,True,35.082353,-77.033181
+EWN,walkable,The Garage,bar,449,overture,0.9472025036811829,,True,35.077386,-77.03015
+EWN,walkable,Burger King,fast_food_restaurant,458,overture,0.9902192950248718,,True,35.081949,-77.032018
+EWN,walkable,Scoops of James City,casual_eatery,462,overture,0.9678818053007125,,True,35.082634,-77.033209
+EWN,walkable,Beartown Bistro & Pizza Company,restaurant,494,overture,0.9861375689506531,,True,35.078592,-77.029445
+EWN,walkable,Taco Bell,fast_food,501,osm+overture,0.9965096116065979,Mo-Su 07:00-23:00,True,35.082478,-77.032152
+EWN,walkable,Beartown Bistro And Pizza,restaurant,519,osm+overture,0.85,Mo-Th 11:00-20:30; Fr-Sa 11:00-21:00,True,35.078644,-77.029167
+EWN,walkable,Team Yasny,restaurant,550,overture,0.9199122190475464,,True,35.081798,-77.030297
+EWN,walkable,(unnamed),fast_food,556,osm+overture,0.9715611934661865,,True,35.08322,-77.032409
+EWN,walkable,Carolina Grill,restaurant,581,overture,0.9902192950248718,,True,35.082565,-77.030767
+EWN,walkable,Ham's Restaurant,restaurant,597,overture,0.77,,True,35.082583,-77.030532
+EWN,walkable,Sugarplum Bakery,casual_eatery,610,overture,0.9199122190475464,,True,35.07701,-77.028446
+EWN,walkable,(unnamed),fast_food,749,osm+overture,0.501230776309967,,True,35.075561,-77.027502
+EWN,walkable,Tanja’s Hella Fat Food,restaurant,786,overture,0.77,,True,35.076267,-77.026707
+EWN,nearby,Osaka Grill,restaurant,825,osm,,,True,35.086222,-77.03356
+EWN,nearby,Osaka Express Grill,restaurant,828,overture,0.32737424969673157,,False,35.086184,-77.033242
+EWN,nearby,Hogan's Hot Dogs & Bakery,casual_eatery,1060,overture,0.77,,True,35.072415,-77.025968
+EWN,nearby,Sugoi Submissions Brazilian Jiu Jitsu,restaurant,1132,overture,0.9199122190475464,,True,35.071842,-77.025521
+EWN,nearby,Taqueria San Luis,restaurant,1258,overture,0.9755228757858276,,True,35.070719,-77.02491
+EWN,nearby,Doughpe Pizza & More,restaurant,1440,overture,0.9199122190475464,,True,35.069076,-77.024098
+EWN,nearby,Ginas Pizza,restaurant,1487,overture,0.77,,True,35.068694,-77.023843
+BKT,nearby,Burger king,fast_food_restaurant,991,overture,0.77,,True,37.074713,-77.962986
+BKT,nearby,Yetta’s Soul-food,restaurant,1242,overture,0.77,,True,37.064621,-77.957736
+60J,walkable,Karina’s Homestyle Kitchen,restaurant,99,osm+overture,0.9422037601470947,,True,33.907127,-78.436761
+60J,walkable,McDonald's,fast_food_restaurant,104,overture,0.8,,True,33.905538,-78.437605
+60J,walkable,Chubby Buddha Sports Bar,bar,109,overture,0.9574419856071472,,True,33.907041,-78.436582
+60J,walkable,ZENSHI Handcrafted Sushi,restaurant,179,overture,0.9199122190475464,,True,33.904235,-78.438419
+60J,walkable,Amelia's Backstreet Grille,restaurant,222,osm+overture,0.9398040175437927,"Mo,We-Su 08:00-21:00",True,33.903678,-78.439302
+60J,walkable,Maya Fine Food and Tequilas,restaurant,242,osm+overture,0.9858914017677307,Mo-Su 11:00-22:00,True,33.903501,-78.439383
+60J,walkable,Feast OIB,restaurant,271,osm+overture,0.9357760548591614,,True,33.903564,-78.440757
+60J,walkable,Little Caesars,fast_food,323,osm+overture,0.9199122190475464,,True,33.903492,-78.441589
+60J,walkable,Spilt Milk,casual_eatery,373,overture,0.9835894107818604,,True,33.903176,-78.441978
+60J,walkable,No Name Lounge,lounge,417,overture,0.77,,True,33.90197,-78.439995
+60J,walkable,Subway,casual_eatery,426,overture,0.9527230262756348,,True,33.901951,-78.440369
+60J,walkable,Domino's,fast_food,459,osm+overture,0.9199122190475464,Mo-Th 10:30-24:00; Fr-Sa 10:30-01:00; Su 10:30-24:00,True,33.904667,-78.444111
+60J,walkable,Castaway Grill,restaurant,484,osm+overture,0.9712826609611511,,True,33.901821,-78.441725
+60J,walkable,Roberto's Ristorante,restaurant,488,overture,0.542381763458252,,True,33.904413,-78.44435
+60J,walkable,"Carmine's Pizzeria, Deli and Grill at the Buddha",restaurant,507,overture,0.77,,True,33.909345,-78.433229
+60J,walkable,OIB Surf & Java,cafe,552,osm+overture,0.9812783598899841,,True,33.904155,-78.44498
+60J,walkable,Beach Life Sweets & Ice Cream Ocean Isle,casual_eatery,555,overture,0.9673448204994202,,True,33.900716,-78.440012
+60J,walkable,2 Ladies and a Scoop Plus More,casual_eatery,567,overture,0.29528841376304626,,False,33.9006,-78.43988
+60J,walkable,Sugar Shack Jamaican Restaurant,restaurant,583,overture,0.9658172726631165,,True,33.901753,-78.443481
+60J,walkable,Causeway Gourmet,restaurant,586,osm+overture,0.9406124949455261,,True,33.900594,-78.440995
+60J,nearby,The Dawg House Grill OIB,fast_food,1028,osm+overture,0.9995859271883965,,True,33.900736,-78.448706
+60J,nearby,No Name Lounge,lounge,1165,overture,0.8007105588912964,,True,33.8952,-78.43946
+60J,nearby,Ocean Isle Fish Company,restaurant,1339,osm+overture,0.9571380019187927,,True,33.893646,-78.438484
+60J,nearby,Sharkys Restaurant,restaurant,1420,overture,0.9902192950248718,,True,33.892922,-78.438433
+60J,nearby,59 Causeway Grill,restaurant,1440,osm+overture,0.9987462851405143,,True,33.892747,-78.438281
+60J,nearby,Beaches Burgers,fast_food,1485,osm+overture,0.9658728837966919,,True,33.900275,-78.454004
+CDN,on-field,Kershaw County Airport,restaurant,295,overture,0.95,,True,34.282684,-80.566711
+CDN,nearby,CC's Snack Shop,fast_food_restaurant,1477,overture,0.9976535010337829,,True,34.267188,-80.568242
+W24,walkable,KFC,restaurant,191,overture,0.77,,True,37.38061,-79.120982
+W24,nearby,Bootleggers,fast_food_restaurant,1038,overture,0.6136321425437927,,True,37.387409,-79.115709
+W24,nearby,Burger King,fast_food,1215,osm+overture,0.9902192950248718,Mo-Sa 06:00-23:00; Su 07:00-23:00,True,37.380884,-79.134114
+W24,nearby,Trust Chinese Restaurant,restaurant,1243,osm+overture,0.9583381414413452,Mo-Th 10:30-22:00; Fr-Sa 10:30-23:00; Su 11:30-22:00,True,37.382542,-79.133894
+CRE,walkable,Pizza De Roma,restaurant,736,overture,0.9137850403785706,,True,33.80515,-78.72328
+CRE,walkable,Crazy Horse Saloon and Restaurant,restaurant,765,overture,0.9902192950248718,,True,33.806019,-78.719373
+CRE,walkable,Subway,fast_food_restaurant,774,overture,0.9799530506134033,,True,33.804929,-78.722253
+CRE,walkable,Famous Andy's Pizzeria,restaurant,790,overture,0.9902192950248718,,True,33.804787,-78.722232
+CRE,nearby,Fugu Japanise,restaurant,812,overture,0.77,,True,33.804553,-78.722486
+CRE,nearby,Dorothy Maes home made icecream and Italian Ice,fast_food_restaurant,844,overture,0.7379869222640991,,True,33.80514,-78.71946
+CRE,nearby,Greek Delite Bakery & Cafe,restaurant,844,overture,0.738064169883728,,True,33.807146,-78.716681
+CRE,nearby,Mikes Minis Bar & Grill,casual_eatery,846,overture,0.77,,True,33.80466,-78.720633
+CRE,nearby,China Dragon,restaurant,851,overture,0.9902192950248718,,True,33.805811,-78.718134
+CRE,nearby,Rapone's Original Brick Oven,restaurant,865,overture,0.9975789648294449,,True,33.804125,-78.722102
+CRE,nearby,Fundays,restaurant,883,overture,0.3606325685977936,,False,33.803934,-78.722264
+CRE,nearby,White Point Seafood Cafe,restaurant,888,overture,0.77,,True,33.803928,-78.722015
+CRE,nearby,Sugar Life Ice Cream & Candy,casual_eatery,891,overture,0.9902192950248718,,True,33.807339,-78.715889
+CRE,nearby,Jimmy B's Wildwood Bar & Grill,restaurant,897,overture,0.4355795085430145,,False,33.803748,-78.722694
+CRE,nearby,Mi Mexico,restaurant,902,overture,0.9199122190475464,,True,33.80367,-78.724847
+CRE,nearby,Atlantic Town Grill,restaurant,907,overture,0.8902221918106079,,True,33.80528,-78.717966
+CRE,nearby,Southern Sunrise Pancake House,restaurant,909,overture,0.9902192950248718,,True,33.80358,-78.723606
+CRE,nearby,King's Famous Pizza and Pasta,restaurant,935,overture,0.9903732538223267,,True,33.803339,-78.724074
+CRE,nearby,Hard Rock Cafe,cafe,976,overture,0.7421320080757141,,True,33.807363,-78.714797
+CRE,nearby,AlleyOops North Myrtle Beach,restaurant,1010,overture,0.8378878340125084,,True,33.802711,-78.72505
+CRE,nearby,Rockefellers Raw Bar,restaurant,1016,osm+overture,0.9902192950248718,,True,33.80273,-78.72571
+CRE,nearby,Horst Gasthaus,restaurant,1040,overture,0.9902192950248718,,True,33.802508,-78.725683
+CRE,nearby,T&m Inc,restaurant,1048,overture,0.95,,True,33.808665,-78.713225
+CRE,nearby,Original Painter's Homemade Ice Cream,casual_eatery,1060,overture,0.9446938759088517,,True,33.808522,-78.713152
+CRE,nearby,Bad Birria,restaurant,1061,overture,0.9902192950248718,,True,33.803178,-78.728996
+CRE,nearby,AARIV Indian Cuisine,restaurant,1076,overture,0.9902192950248718,,True,33.802375,-78.726825
+CRE,nearby,El Cerro Mexican Bar & Grill,restaurant,1078,overture,0.8958999514579773,,True,33.803063,-78.729134
+CRE,nearby,Zaxby's,fast_food,1093,osm+overture,0.9902192950248718,Mo-Sa 10:30-20:30; Su 11:00-20:30,True,33.802627,-78.728347
+CRE,nearby,Barefoot Bistro,restaurant,1104,overture,0.9380282163619995,,True,33.803111,-78.729838
+CRE,nearby,Hungry Howie's Pizza,restaurant,1115,osm+overture,0.9902192950248718,"Su-Th 11:00-24:00; Fr,Sa 11:00-01:00",True,33.803245,-78.73033
+CRE,nearby,The Wine Shoppe,bar,1130,overture,0.9722161889076233,,True,33.802034,-78.72754
+CRE,nearby,Sir Pizza,restaurant,1138,overture,0.9199122190475464,,True,33.802416,-78.728988
+CRE,nearby,39th Ave Bar & Grille,restaurant,1153,osm+overture,0.9902192950248718,,True,33.8019,-78.727838
+CRE,nearby,Burger Social,restaurant,1154,osm+overture,0.7030582427978516,Mo-Sa 11:00-21:00,True,33.803011,-78.730685
+CRE,nearby,Empire Fire Mongolian Grill,restaurant,1193,overture,0.7862884774804115,,True,33.802591,-78.730666
+CRE,nearby,Barefoot Spirits,bar,1221,overture,0.77,,True,33.801834,-78.729631
+CRE,nearby,C&G Bakery And Eatery,restaurant,1230,overture,0.9199122190475464,,True,33.801921,-78.717834
+CRE,nearby,El Pueblo Latino,restaurant,1235,overture,0.77,,True,33.801523,-78.729172
+CRE,nearby,Rita's Ice Custard Happiness,casual_eatery,1236,overture,0.77,,True,33.809047,-78.71097
+CRE,nearby,The Culture Curator,casual_eatery,1253,overture,0.9544618725776672,,True,33.80179,-78.7176
+CRE,nearby,El Rinconcito Salvadoreno,restaurant,1256,overture,0.9668639302253723,,True,33.801409,-78.72942
+CRE,nearby,Sweet Girlz Bakery & Cafe,casual_eatery,1267,overture,0.9714042544364929,,True,33.801233,-78.729222
+CRE,nearby,(unnamed),restaurant,1275,osm+overture,0.9902192950248718,,True,33.809928,-78.710319
+CRE,nearby,Chianti South,restaurant,1284,overture,0.9199122190475464,,True,33.80928,-78.71037
+CRE,nearby,Jersey Mike's,casual_eatery,1286,overture,0.9902192950248718,,True,33.801349,-78.730036
+CRE,nearby,Myrtle Beach Wing And Tender Factory,restaurant,1293,overture,0.77,,True,33.801907,-78.731388
+CRE,nearby,Dagwood's Deli and Sports Bar,bar,1312,overture,0.9902192950248718,,True,33.801683,-78.731347
+CRE,nearby,Oscar's Food & Spirits,bar,1325,overture,0.9902192950248718,,True,33.80106,-78.730291
+CRE,nearby,The Knot at Windy Hill,bar,1338,osm+overture,0.9902192950248718,Mo-Th 14:00-02:00; Fr-Su 12:00-02:00,True,33.799724,-78.723401
+CRE,nearby,Dagwoods Deli,casual_eatery,1352,overture,0.77,,True,33.801574,-78.731951
+CRE,nearby,Cactus Jack's,bar,1360,overture,0.7074046730995178,,True,33.79953,-78.723397
+CRE,nearby,Bin 2004,casual_eatery,1413,overture,0.9902192950248718,,True,33.810718,-78.708699
+CRE,nearby,(unnamed),restaurant,1428,osm+overture,0.8730628082156181,,True,33.809946,-78.708645
+CRE,nearby,The Monkey Bar,bar,1431,overture,0.96306312084198,,True,33.808397,-78.708996
+CRE,nearby,Crawdaddy's,bar,1437,overture,0.77,,True,33.809801,-78.708565
+CRE,nearby,Midtown Bistro,restaurant,1440,osm+overture,0.8965000000000001,,True,33.810519,-78.708424
+CRE,nearby,Bar 19 Twelve,casual_eatery,1470,overture,0.9928533434867859,,True,33.8107,-78.708085
+CRE,nearby,Plantation Pancake House,restaurant,1482,osm+overture,0.9854819774627686,Mo-Su 06:00-14:00,True,33.810139,-78.708017
+CRE,nearby,Sandtrap Sports Bar and Grill,bar,1490,overture,0.9902192950248718,,True,33.80172,-78.713256
+51J,on-field,The Patio,restaurant,74,overture,0.9199122190475464,,True,33.855667,-79.766714
+51J,nearby,Cavella's Lounge,bar,1015,overture,0.7795466780662537,,True,33.86406,-79.76219
+51J,nearby,Lavelle's Diner,casual_eatery,1049,overture,0.9583381414413452,,True,33.864539,-79.762528
+51J,nearby,Church Street Seafood,restaurant,1076,overture,0.77,,True,33.862631,-79.758888
+51J,nearby,Shirley's Grill,restaurant,1120,overture,0.3281805217266083,,False,33.865429,-79.763077
+51J,nearby,A&W Restaurant,restaurant,1139,overture,0.9199122190475464,,True,33.86557,-79.762949
+SUT,walkable,Jumpin Java Espresso Company,coffee_shop,177,overture,0.9556820392608643,,True,33.929254,-78.070343
+SUT,walkable,Redeye Coffee Shop,coffee_shop,196,overture,0.7534677982330322,,True,33.929213,-78.070143
+SUT,nearby,"Lil & Johns Sweetreat Ice Cream Parlor, Llc",restaurant,881,overture,0.95,,True,33.935303,-78.065887
+SUT,nearby,Wildlife Restaurant & Grill,restaurant,1014,overture,0.77,,True,33.929318,-78.061264
+SUT,nearby,Castucci's: An Italian Joint,restaurant,1108,osm+overture,0.32974112033843994,,True,33.93648,-78.063805
+SUT,nearby,Wildlife Grill,casual_eatery,1126,overture,0.9877316355705261,,True,33.935861,-78.062856
+SUT,nearby,Castucci's,restaurant,1140,osm+overture,0.9876624345779419,,True,33.936665,-78.063547
+SUT,nearby,The Confectionary,casual_eatery,1163,overture,0.9199122190475464,,True,33.936959,-78.063552
+SUT,nearby,Fish Factory,fast_food,1167,osm+overture,0.9751483201980591,,True,33.936874,-78.063373
+SUT,nearby,Clem's Seafood,restaurant,1196,overture,0.9199122190475464,,True,33.937445,-78.06365
+SUT,nearby,Rusty Hooks Dockside Grill,restaurant,1262,osm+overture,0.77,,True,33.921753,-78.062143
+SUT,nearby,Joseph's Italian Bistro,restaurant,1292,osm+overture,0.9902192950248718,,True,33.922362,-78.061119
+SUT,nearby,Blue Marlin,restaurant,1402,overture,0.77,,True,33.939302,-78.062856
+SUT,nearby,Gabriela's Bakery,casual_eatery,1433,overture,0.9199122190475464,,True,33.938612,-78.061402
+HKY,on-field,Wingz Grill,restaurant,4,overture,0.9199122190475464,,True,35.742172,-81.389387
+HKY,on-field,Crosswind Cafe,cafe,17,osm+overture,0.77,Mo-Fr 08:00-15:00; Sa 08:00-14:00,True,35.742294,-81.389222
+HKY,nearby,Duck N Good Food Place,restaurant,1045,overture,0.9744300246238708,,True,35.728795,-81.388931
+HKY,nearby,Son of The South Saloon,restaurant,1054,overture,0.9583381414413452,,True,35.728745,-81.389215
+HKY,nearby,The Only Place,bar,1075,overture,0.77,,True,35.72855,-81.389222
+HKY,nearby,Rosa De Saron Mexican Taqueria,restaurant,1139,overture,0.9199122190475464,,True,35.729257,-81.38105
+HKY,nearby,China View Restaurant,restaurant,1142,overture,0.9578371047973633,,True,35.728359,-81.39138
+HKY,nearby,Taste of the Orient,restaurant,1486,overture,0.9199122190475464,,True,35.729328,-81.374996
+ROA,walkable,Creative Croissants,restaurant,394,overture,0.9199122190475464,,True,37.327926,-79.972209
+ROA,walkable,McAlister's Deli,restaurant,669,overture,0.9655,,True,37.320881,-79.970531
+ROA,walkable,Big Lick Brewing @ ROA,bar,683,overture,0.77,,True,37.320477,-79.97092
+ROA,nearby,Sam's Club Bakery,casual_eatery,1159,overture,0.47633683681488037,,False,37.318693,-79.965455
+ROA,nearby,El Costeño Mexican Grill,restaurant,1184,overture,0.9902192950248718,,True,37.336055,-79.97398
+ROA,nearby,"Goodfellaz Pizza, Subs & More",restaurant,1190,overture,0.9199122190475464,,True,37.336137,-79.974328
+ROA,nearby,Cicis,restaurant,1222,osm+overture,0.9906198978424072,,True,37.32001,-79.963427
+ROA,nearby,Golden Corral,restaurant,1224,osm+overture,0.9902192950248718,,True,37.31876,-79.964439
+ROA,nearby,Firehouse Subs,fast_food,1257,osm+overture,0.9704686999320984,,True,37.317495,-79.965337
+ROA,nearby,Taco Riendo,food_truck_stand,1279,overture,0.77,,True,37.318503,-79.963916
+ROA,nearby,Popeyes,fast_food,1344,osm+overture,0.9936808347702026,10:00-20:00,True,37.318965,-79.962612
+ROA,nearby,Hales Family Restaurant Inc,restaurant,1374,overture,0.95,,True,37.319901,-79.961552
+ROA,nearby,Sonic,fast_food,1380,osm+overture,0.9999854782924056,Mo-Th 07:30-23:00; Fr 07:30-23:30; Sa 08:00-23:30; Su 08:00-23:00,True,37.31724,-79.963733
+ROA,nearby,Shellys Island Cuisine,restaurant,1387,overture,0.8476893997192383,,True,37.316506,-79.964504
+ROA,nearby,sweetFrog Premium Frozen Yogurt,casual_eatery,1397,overture,0.989510715007782,,True,37.320004,-79.961189
+ROA,nearby,Hibachi Grill & Supreme Buffet,restaurant,1411,osm+overture,0.9902192950248718,,True,37.320353,-79.960821
+ROA,nearby,Waffle House,restaurant,1452,osm+overture,0.9902192950248718,24/7,True,37.326114,-79.991818
+ROA,nearby,La Loma Tortillería,smoothie_juice_bar,1476,overture,0.7824404835700989,,True,37.31975,-79.96035
+ROA,nearby,Tequila's Mexican Grill,restaurant,1489,overture,0.9784365296363831,,True,37.327806,-79.991999
+ROA,nearby,Super Amanecer Roanoke,restaurant,1499,overture,0.9902192950248718,,True,37.317686,-79.961573
+DCM,on-field,Blue Sky Cafe,cafe,728,overture,0.9583381414413452,,True,34.792123,-81.18857
+MYR,on-field,Starbucks,coffee_shop,31,overture,0.9410483837127686,,True,33.681202,-78.923471
+MYR,on-field,Chick-fil-A,fast_food_restaurant,67,overture,0.9509004354476929,,True,33.680996,-78.922921
+MYR,on-field,Subway,casual_eatery,72,overture,0.9614610075950623,,True,33.680854,-78.92311
+MYR,on-field,Msc Branded Foods,restaurant,98,overture,0.9199122190475464,,True,33.682281,-78.922971
+MYR,on-field,Cantina Maximo At The Airport,restaurant,103,overture,0.9722161889076233,,True,33.680564,-78.923138
+MYR,on-field,Caribou Coffee,coffee_shop,106,overture,0.8505,,True,33.680596,-78.922897
+MYR,on-field,Steak 'n Shake,restaurant,107,overture,0.9743849635124207,,True,33.68229,-78.92278
+MYR,on-field,Pavilion Bar and Grill,bar,111,overture,0.9199122190475464,,True,33.682443,-78.923101
+MYR,on-field,Boardwalk Cafe at MYR,cafe,114,overture,0.9199122190475464,,True,33.680643,-78.922632
+MYR,on-field,"Gulf Stream Cafe, Garden City, South Carolina",cafe,150,overture,0.9722161889076233,,True,33.682845,-78.923901
+MYR,on-field,Salt & Tide,bar,160,overture,0.77,,True,33.680223,-78.924426
+MYR,on-field,Pizza Hyena MYR,restaurant,221,overture,0.8821580141782761,,True,33.679672,-78.924385
+MYR,on-field,Steak 'n Shake,restaurant,305,overture,0.85,,True,33.6822,-78.92789
+MYR,on-field,Pizza Hyena MYR,restaurant,355,overture,0.5567139983177185,,True,33.68176,-78.9285
+MYR,walkable,Divine Dining Group,restaurant,135,overture,0.9885,,True,33.674102,-78.935529
+MYR,walkable,1229 Shine,restaurant,317,overture,0.9902192950248718,,True,33.672523,-78.937397
+MYR,walkable,Veterans Cafe & Grille,cafe,334,overture,0.9199122190475464,,True,33.670961,-78.935981
+MYR,walkable,Prime Ticket Inc,restaurant,416,overture,0.9199122190475464,,True,33.672278,-78.938435
+MYR,walkable,Crepe Creation Cafe,restaurant,553,osm+overture,0.33339521288871765,,True,33.670609,-78.939004
+MYR,walkable,Cold Stone Creamery,casual_eatery,564,overture,0.9902192950248718,,True,33.670445,-78.939013
+MYR,walkable,Sergjoe-2,restaurant,573,overture,0.55,,True,33.670768,-78.939413
+MYR,walkable,Tidal Creek Brewhouse,restaurant,579,osm+overture,0.9902192950248718,Su-Th 07:00-21:00; Fr-Sa 07:00-22:00,True,33.669105,-78.937413
+MYR,walkable,Travinia Italian Kitchen,restaurant,586,osm+overture,0.9902192950248718,,True,33.67051,-78.939367
+MYR,walkable,Co Sushi,restaurant,586,osm+overture,0.9902192950248718,,True,33.669989,-78.938859
+MYR,walkable,The Brass Tap,pub,594,osm+overture,0.9902192950248718,,True,33.669848,-78.938812
+MYR,walkable,California Pizza,restaurant,605,overture,0.40131863951683044,,False,33.669976,-78.939114
+MYR,walkable,Ultimate California Pizza,restaurant,620,osm+overture,0.9939031004905701,,True,33.669823,-78.939174
+MYR,walkable,East Coast Tea Bar,non_alcoholic_beverage_venue,621,overture,0.9991793477535248,,True,33.669693,-78.939037
+MYR,walkable,Starbucks @ B&N,coffee_shop,622,overture,0.77,,True,33.670311,-78.939678
+MYR,walkable,Crazy Mason,casual_eatery,685,overture,0.9598242181539536,,True,33.670731,-78.940779
+MYR,walkable,Toffino's,cafe,688,osm,,,True,33.665115,-78.936162
+MYR,walkable,Mean Mugs Milkshake Bar,casual_eatery,698,overture,0.9199122190475464,,True,33.670743,-78.940946
+MYR,walkable,Toffino's Italian Bakery & Deli,restaurant,698,overture,0.9882014393806458,,True,33.664892,-78.936164
+MYR,walkable,Twisted Tenders,restaurant,704,overture,0.9302752017974854,,True,33.66862,-78.93894
+MYR,walkable,Gordon Biersch Brewery,restaurant,711,osm+overture,0.9972954392433167,,True,33.668652,-78.939114
+MYR,walkable,Starbucks,coffee_shop,721,overture,0.9655,,True,33.670604,-78.941135
+MYR,walkable,Zardin Healthy Eatery,restaurant,731,overture,0.9902192950248718,,True,33.669043,-78.939942
+MYR,walkable,Tupelo Honey,restaurant,755,osm+overture,0.9885,,True,33.667992,-78.938858
+MYR,walkable,P.F. Chang's,restaurant,759,osm+overture,0.9999473360657692,,True,33.66962,-78.940898
+MYR,walkable,King Street Grille,restaurant,770,osm+overture,0.9902192950248718,,True,33.667793,-78.938789
+MYR,walkable,Cafe Dua Patisserie,cafe,773,overture,0.77,,True,33.667564,-78.938463
+MYR,walkable,Nacho Hippo,restaurant,774,osm+overture,0.9902192950248718,,True,33.669176,-78.940697
+MYR,walkable,Seawitch Cafe,cafe,780,overture,0.95,,True,33.668531,-78.940071
+MYR,walkable,Joe's Diner by the Airport,casual_eatery,798,overture,0.9902192950248718,,True,33.69661,-78.940083
+MYR,nearby,Waffle House,restaurant,802,osm+overture,0.9902192950248718,24/7,True,33.664833,-78.91821
+MYR,nearby,Peace Love & Little Donuts,cafe,806,osm+overture,0.9902192950248718,,True,33.66841,-78.940321
+MYR,nearby,N 2 Roll Handcrafted Ice Cream,fast_food_restaurant,822,overture,0.7414865493774414,,True,33.666284,-78.938086
+MYR,nearby,Burseth Farm Myrtle Beach,casual_eatery,824,overture,0.5867691040039062,,True,33.66607,-78.93806
+MYR,nearby,Grand Strand Coffee,cafe,825,osm+overture,0.9902192950248718,"Mo-Fr 07:00-15:00, Sa 08:00-15:00; Su 08:00-13:00",True,33.667291,-78.938954
+MYR,nearby,Butter and Egg,casual_eatery,870,overture,0.15140816569328308,,False,33.66651,-78.938736
+MYR,nearby,Fresh Greens,restaurant,909,overture,0.32940855622291565,,False,33.666279,-78.939052
+MYR,nearby,Pancake Wuafle House,restaurant,921,overture,0.30512145161628723,,False,33.689575,-78.921359
+MYR,nearby,Pulse Ultra Club,bar,937,overture,0.9902192950248718,,True,33.66601,-78.916533
+MYR,nearby,Captain Cliff's Lagoon Bar,bar,944,overture,0.9554405808448792,,True,33.662267,-78.917785
+MYR,nearby,Red Barn Tavern,bar,946,overture,0.09466730058193207,,False,33.69479,-78.942888
+MYR,nearby,McDonald's,fast_food,978,osm+overture,0.9917441010475159,06:00-22:00,True,33.666378,-78.91608
+MYR,nearby,Corner Cafe,restaurant,1002,overture,0.77,,True,33.695325,-78.943313
+MYR,nearby,Myrtle Beach Wing & Tender Factory,restaurant,1028,overture,0.77,,True,33.700541,-78.927667
+MYR,nearby,Woodhaven Pancake House,restaurant,1052,overture,0.9902192950248718,,True,33.667905,-78.915405
+MYR,nearby,Divine Dining Group,restaurant,1070,overture,0.9902192950248718,,True,33.66852,-78.915338
+MYR,nearby,Burger King,fast_food,1081,osm+overture,0.9199122190475464,Mo-Sa 06:00-22:00; Su 07:00-22:00,True,33.701206,-78.92797
+MYR,nearby,At the Beach RV,bar,1116,overture,0.7593911290168762,,True,33.664268,-78.914879
+MYR,nearby,Waterway Riviera,bar,1124,overture,0.70537269115448,,True,33.69759,-78.943514
+MYR,nearby,Travinia Italian Kitchen and Wine Bar,bar,1141,overture,0.7205630540847778,,True,33.682098,-78.951315
+MYR,nearby,Residential house cleaning service,restaurant,1172,overture,0.77,,True,33.689163,-78.914719
+MYR,nearby,Southern Tide Bar & Grille,restaurant,1182,osm+overture,0.9600909948348999,12:00-20:00,True,33.657654,-78.919535
+MYR,nearby,Downwind Trading Company Inc,restaurant,1184,overture,0.9902192950248718,,True,33.659672,-78.916801
+MYR,nearby,Fresh Frutti Frozen Yogurt & Subs,casual_eatery,1195,overture,0.7092646956443787,,True,33.66251,-78.914647
+MYR,nearby,El Dorado Restaurant & Lounge,restaurant,1204,osm,,,True,33.662596,-78.914496
+MYR,nearby,Damon's Restaurant,restaurant,1208,osm+overture,0.9902192950248718,,True,33.659516,-78.916627
+MYR,nearby,Lemon Or Lime Bartending Service,bar,1221,overture,0.8734999999999999,,True,33.693726,-78.919948
+MYR,nearby,Loco Gecko,restaurant,1231,overture,0.9902192950248718,,True,33.66077,-78.915244
+MYR,nearby,Oscar Pizza,restaurant,1246,overture,0.35433536767959595,,False,33.661533,-78.914559
+MYR,nearby,Capriotti's Sandwich Shop Myrtle Beach,restaurant,1247,overture,0.92645348072052,,True,33.670217,-78.947071
+MYR,nearby,Mama Mia Pizzeria,restaurant,1250,osm+overture,0.9971820116043091,Mo-Fr 10:00-22:00; Su 11:00-21:00,True,33.661387,-78.914598
+MYR,nearby,Ocean Blue Restaurant,restaurant,1257,overture,0.9902192950248718,,True,33.656595,-78.920055
+MYR,nearby,China King,restaurant,1263,osm+overture,0.9861013293266296,Mo-Th 11:00-22:00; Fr-Sa 11:00-23:00; Su 12:00-22:00,True,33.656885,-78.934029
+MYR,nearby,Pierogi House,restaurant,1274,overture,0.9722161889076233,,True,33.670111,-78.947333
+MYR,nearby,Cinnabon,fast_food,1280,osm+overture,0.9579735994338989,,True,33.701841,-78.925052
+MYR,nearby,Olive Tree Pizza & More,restaurant,1283,overture,0.9199122190475464,,True,33.668608,-78.913012
+MYR,nearby,Kokomos Restaurant and Lounge,restaurant,1295,overture,0.77,,True,33.663316,-78.91318
+MYR,nearby,Toasted Turtle,bar,1312,overture,0.9199122190475464,,True,33.662929,-78.913127
+MYR,nearby,Chinese Gourmet,restaurant,1314,overture,0.77,,True,33.700553,-78.922704
+MYR,nearby,Angelo's Steak and Pasta,restaurant,1336,overture,0.9902192950248718,,True,33.668958,-78.912521
+MYR,nearby,Tokyo Japan,restaurant,1340,overture,0.9585413932800293,,True,33.701504,-78.923492
+MYR,nearby,Layers Bakery At Hgtc,coffee_shop,1343,overture,0.25,,False,33.661446,-78.941859
+MYR,nearby,Atlantic Ice Cream And Grill,casual_eatery,1347,overture,0.77,,True,33.664299,-78.912322
+MYR,nearby,My Chocolate,casual_eatery,1358,overture,0.77,,True,33.702236,-78.924273
+MYR,nearby,Driftwood Bar & Grill,restaurant,1359,overture,0.9821674823760986,,True,33.663964,-78.912274
+MYR,nearby,Cookie Dough Bliss,casual_eatery,1361,overture,0.9199122190475464,,True,33.701229,-78.922798
+MYR,nearby,"Sree Mb Hotel Partners, Llc",restaurant,1376,overture,0.95,,True,33.663722,-78.912155
+MYR,nearby,Marble Slab Creamery,casual_eatery,1376,overture,0.77,,True,33.701553,-78.922976
+MYR,nearby,J Edwards Great Ribs & More,bar,1395,overture,0.77,,True,33.670497,-78.912358
+MYR,nearby,Sbarro,restaurant,1401,overture,0.9823845028877258,,True,33.702429,-78.923798
+MYR,nearby,China Express,fast_food,1404,osm+overture,0.9199122190475464,,True,33.701774,-78.922812
+MYR,nearby,LALA Land Sugar Kingdom,casual_eatery,1408,overture,0.7706025242805481,,True,33.669735,-78.911936
+MYR,nearby,Quiznos,restaurant,1410,overture,0.77,,True,33.700826,-78.921605
+MYR,nearby,Chick-fil-A,fast_food,1411,osm+overture,0.9933323264122009,Mo-Th 11:00-18:45; Fr-Sa 11:00-19:45; Su off,True,33.701906,-78.922873
+MYR,nearby,Maria's Gourmet Italian Ice Myrtle Beach,smoothie_juice_bar,1413,overture,0.9354090803861618,,True,33.702393,-78.923538
+MYR,nearby,Lumberjack Alley,restaurant,1419,overture,0.964084267616272,,True,33.7028,-78.924075
+MYR,nearby,Broadway At The Beach,bar,1432,overture,0.7178352475166321,,True,33.693067,-78.949614
+MYR,nearby,Surfside Sweets,casual_eatery,1433,overture,0.77,,True,33.655388,-78.934519
+MYR,nearby,Sloan's Sweets & Sammies,cafe,1436,overture,0.255548894405365,,False,33.655433,-78.934697
+MYR,nearby,Mr. Poppins,casual_eatery,1438,overture,0.77,,True,33.702466,-78.923211
+MYR,nearby,Starbucks,cafe,1444,osm,,,True,33.702598,-78.923303
+MYR,nearby,Subway,casual_eatery,1453,overture,0.9505529403686523,,True,33.671189,-78.911992
+MYR,nearby,Benjamin's Calabash Seafood,restaurant,1463,overture,0.8818865418434143,,True,33.670834,-78.911723
+MYR,nearby,Maui Wowi Myrtle Beach,coffee_shop,1469,overture,0.9199122190475464,,True,33.654838,-78.934137
+MYR,nearby,The Barrel Sports Bar & Grill,bar,1472,osm+overture,0.9902192950248718,,True,33.669956,-78.911293
+MYR,nearby,The Blue Moon,restaurant,1488,overture,0.7136664986610413,,True,33.6866,-78.908523
+MYR,nearby,Mozzarella's,restaurant,1498,overture,0.9655,,True,33.672748,-78.95123
+MYR,nearby,Salty Sugar Greek Bistro,restaurant,1499,overture,0.8304387927055359,,True,33.672343,-78.950811
+MYR,nearby,Starbucks Coffee Company,coffee_shop,1499,overture,0.9902192950248718,,True,33.70263,-78.92242
+PMZ,nearby,Sweet Indulgence Bakery,casual_eatery,1168,overture,0.9199122190475464,,True,35.807824,-76.774381
+BCB,walkable,Wikiteria Market & Cafe,restaurant,297,osm,,"Mo-Fr 07:30-09:30,10:30-13:30",True,37.204831,-80.411858
+BCB,walkable,Wikiteria Cafe,cafe,316,overture,0.9531283974647522,,True,37.204769,-80.412052
+BCB,nearby,Bull & Bones Brewhouse & Grill,restaurant,907,osm,,,True,37.21313,-80.402077
+BCB,nearby,"Gobbler Bar, Blacksburg, VA",bar,910,overture,0.6745324730873108,,True,37.215961,-80.40368
+BCB,nearby,McClains at First and Main,bar,916,overture,0.9902192950248718,,True,37.212151,-80.401512
+BCB,nearby,Ocean Samurai,restaurant,919,osm+overture,0.9902192950248718,"Mo-Th,Su 11:30-21:00; Fr-Sa 11:30-22:00",True,37.212639,-80.401813
+BCB,nearby,Bull & Bones Brewhaus & Grill,restaurant,925,overture,0.9695493578910828,,True,37.213222,-80.401899
+BCB,nearby,SUBWAY,casual_eatery,933,overture,0.77,,True,37.203417,-80.398946
+BCB,nearby,Sake House,restaurant,940,overture,0.9199122190475464,,True,37.212814,-80.401606
+BCB,nearby,El Rodeo South Main,restaurant,951,overture,0.9927056431770325,,True,37.212928,-80.401512
+BCB,nearby,Avellinos Italian Restaurant & Pizzaria,restaurant,961,osm+overture,0.9902192950248718,,True,37.214101,-80.401815
+BCB,nearby,SUBWAY,casual_eatery,963,overture,0.77,,True,37.207315,-80.398147
+BCB,nearby,El Rodeo Restuarant,restaurant,968,osm,,Mo-Su 11:00-22:00,True,37.213,-80.401339
+BCB,nearby,Dunkin',fast_food,1015,osm+overture,0.9902192950248718,Mo-Su 06:00-20:00,True,37.210958,-80.399149
+BCB,nearby,Hello Bagel,restaurant,1023,osm+overture,0.978700578212738,Mo-Su 07:00-14:00,True,37.215535,-80.401843
+BCB,nearby,Eggs Up Grill,restaurant,1027,osm+overture,0.9933631420135498,Mo-Su 06:00-14:00,True,37.215736,-80.401937
+BCB,nearby,Wendy's,fast_food_restaurant,1031,overture,0.998275,,True,37.211077,-80.399027
+BCB,nearby,Vintage Cellar,bar,1034,overture,0.9199122190475464,,True,37.21599,-80.402026
+BCB,nearby,Jersey Mike's Subs,fast_food,1035,osm+overture,0.9902192950248718,,True,37.214125,-80.400932
+BCB,nearby,The Hatch,restaurant,1036,osm+overture,0.9751483201980591,,True,37.213363,-80.400648
+BCB,nearby,Starbucks,cafe,1038,osm+overture,0.9597417116165161,"Mo-Th,Su 04:30-21:30; Fr-Sa 04:30-22:00",True,37.214003,-80.400856
+BCB,nearby,SNOWFOX Sushi,restaurant,1043,overture,0.9199122190475464,,True,37.21685,-80.402641
+BCB,nearby,Bojangles',fast_food,1045,osm+overture,0.9922000765800476,,True,37.201306,-80.398785
+BCB,nearby,Kro-Bar Blacksburg,bar,1046,overture,0.9573819041252136,,True,37.216724,-80.40248
+BCB,nearby,Lefty's,restaurant,1069,osm+overture,0.9902192950248718,Mo 11:00-15:00; Tu-Fr 11:00-20:30; Sa 08:00-20:30; Su 08:30-12:30,True,37.215203,-80.401059
+BCB,nearby,Glory Hole Donuts,casual_eatery,1081,overture,0.6920665502548218,,True,37.212885,-80.399863
+BCB,nearby,Subway,casual_eatery,1081,overture,0.9757330417633057,,True,37.215761,-80.401262
+BCB,nearby,Lighthouse Coffee,coffee_shop,1138,overture,0.9678281754255295,,True,37.221273,-80.414171
+BCB,nearby,Ninja Cafe,restaurant,1168,osm+overture,0.956840991973877,Mo off; Tu-Su 11:00-21:00,True,37.219019,-80.403237
+BCB,nearby,Pupuseria Mari 2,restaurant,1172,osm+overture,0.998275,Mo-Sa 11:00-19:00; Su 11:00-15:00,True,37.218766,-80.40283
+BCB,nearby,Cook Out,fast_food,1193,osm+overture,0.9199122190475464,"Su-Th 07:00-03:30, Fr,Sa 07:00-04:30",True,37.217038,-80.400736
+BCB,nearby,Cafe MeKong,restaurant,1226,osm+overture,0.77,Tu-Su 11:00-21:00,True,37.216116,-80.399639
+BCB,nearby,Odb Etc Catering,casual_eatery,1242,overture,0.77,,True,37.216947,-80.400007
+BCB,nearby,Oasis Foodservice Inc,restaurant,1244,overture,0.95,,True,37.215989,-80.399335
+BCB,nearby,Double Dragon,restaurant,1252,osm+overture,0.55,,True,37.217193,-80.400071
+BCB,nearby,The Huckleberry Cafe,cafe,1358,overture,0.9199122190475464,,True,37.197279,-80.419493

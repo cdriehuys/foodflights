@@ -1,0 +1,129 @@
+id,name,city,state,dist_nm,longest_ft,fuel,meets_defaults,airline_airport,osm_boundary,ramp_source,on_field,walkable,nearby,low_conf_dropped
+TTA,Raleigh Exec Jetport At Sanford-Lee County,Sanford,NC,0.0,6501,"100LL,A1+",True,False,True,apron/terminal,0,0,0,0
+5W5,Southern Wake Rgnl,Raleigh,NC,19.7,4005,100LL,True,False,True,airport reference point,1,0,1,0
+SCR,Siler City Muni,Siler City,NC,21.0,5000,"100LL,A1+",True,False,True,apron/terminal,0,0,0,0
+HRJ,Harnett Rgnl Jetport,Erwin,NC,21.8,5005,"100LL,A1+",True,False,True,apron/terminal,0,0,0,0
+BQ1,Gilliam - Mc Connell Airfield,Carthage,NC,21.9,2538,,False,False,False,airport reference point,0,1,0,0
+RDU,Raleigh-Durham Intl,Raleigh/Durham,NC,23.4,10000,"100LL,A",True,True,True,apron/terminal,33,0,8,4
+SOP,Moore County,Pinehurst/Southern Pines,NC,25.0,6503,"100LL,A+",True,False,True,apron/terminal,0,1,9,1
+N61,Hinshaw (Greenacres),Liberty,NC,27.2,1400,,False,False,False,airport reference point,0,0,0,0
+N88,Kecks,Julian,NC,32.9,1400,,False,False,False,airport reference point,0,0,0,0
+BUY,Burlington/Alamance Rgnl,Burlington,NC,33.4,6406,"100LL,A1+",True,False,False,airport reference point,0,0,1,0
+5W4,P K Airpark,Raeford,NC,34.1,3402,"100LL,A+",True,False,False,airport reference point,0,2,0,0
+JNX,Johnston Rgnl,Smithfield,NC,34.8,5500,"100LL,A1+",True,False,True,apron/terminal,2,0,1,0
+43A,Montgomery County,Star,NC,35.7,4002,100LL,True,False,False,airport reference point,0,0,2,0
+3A4,Greensboro Exec,Greensboro,NC,35.7,3064,,False,False,False,airport reference point,0,1,0,0
+FAY,Fayetteville Rgnl/Grannis Fld,Fayetteville,NC,37.1,7709,"100LL,A",True,True,True,apron/terminal,2,0,1,0
+N26,Derby Aerodrome,Pinehurst,NC,37.4,2600,,False,False,False,airport reference point,0,0,0,0
+HBI,Asheboro Rgnl,Asheboro,NC,39.0,5501,"100LL,A1+",True,False,True,apron/terminal,0,1,0,0
+4W4,Whitfield Farms,Hurdle Mills,NC,42.1,1950,,False,False,False,airport reference point,0,0,1,0
+TDF,Raleigh Rgnl At Person County,Roxboro,NC,42.5,6005,"100LL,A1+",True,False,False,airport reference point,0,0,0,0
+2GC,Grays Creek,Fayetteville,NC,43.2,3500,100LL,True,False,False,airport reference point,0,0,0,0
+LHZ,Triangle North Exec,Louisburg,NC,45.9,5498,"100LL,A1+",True,False,False,airport reference point,0,0,1,0
+MEB,Laurinburg/Maxton,Maxton,NC,49.2,6503,"100LL,A1+",True,False,False,airport reference point,0,0,0,0
+W88,Air Harbor,Greensboro,NC,49.2,2460,100LL,True,False,False,airport reference point,0,0,0,0
+6W4,Yanceyville Muni,Yanceyville,NC,51.1,1735,,False,False,False,airport reference point,0,0,0,0
+N97,Hiatt,Thomasville,NC,51.3,2500,100LL,True,False,False,airport reference point,0,0,0,1
+CTZ,Clinton-Sampson County,Clinton,NC,51.3,5008,"100LL,A1+",True,False,False,airport reference point,0,0,0,0
+GSO,Piedmont Triad Intl,Greensboro,NC,51.4,10001,"100LL,A",True,True,False,airport reference point,0,15,3,0
+VUJ,Stanly County,Albemarle,NC,52.3,5499,"100LL,A+,A1+",True,False,False,airport reference point,0,0,0,0
+RCZ,Richmond County,Rockingham,NC,52.6,5001,"100LL,A1+",True,False,False,airport reference point,0,0,4,2
+HNZ,Henderson/Oxford,Oxford,NC,54.4,5501,"100LL,A1+",True,False,False,airport reference point,0,0,0,0
+GWW,Wayne Exec Jetport,Goldsboro,NC,56.0,5501,"100LL,A1+",True,False,True,apron/terminal,0,0,1,0
+W03,Wilson Industrial Air Center,Wilson,NC,56.3,4500,"100LL,A1+",True,False,True,apron/terminal,0,0,6,0
+W40,Mount Olive Muni,Mount Olive,NC,56.3,5254,"100LL,A1+",True,False,False,airport reference point,0,0,2,0
+N83,Ds Butler Farm And Airfield,Oak Ridge,NC,57.3,2000,,False,False,False,airport reference point,0,0,0,1
+LBT,Lumberton Rgnl,Lumberton,NC,58.4,5505,"100LL,A1+,MOGAS",True,False,True,apron/terminal,0,4,11,0
+AFP,Anson County/Jeff Cloud Fld,Wadesboro,NC,58.5,5498,"100LL,A1+",True,False,True,apron/terminal,0,0,0,0
+EXX,Davidson County Exec,Lexington,NC,59.8,5004,"100LL,A+",True,False,True,apron/terminal,0,0,2,0
+DAN,Danville Rgnl,Danville,VA,60.5,5900,"100LL,A+",True,False,False,airport reference point,0,0,11,1
+RWI,Rocky Mount/Wilson Rgnl,Rocky Mount,NC,61.2,7099,"100LL,A",True,False,True,apron/terminal,0,0,1,0
+SIF,Rockingham County Nc Shiloh,Reidsville,NC,62.9,5200,"100LL,A1+",True,False,False,airport reference point,0,0,0,0
+INT,Smith Reynolds,Winston Salem,NC,63.8,6655,"100LL,A",True,False,True,apron/terminal,0,10,30,3
+EYF,Curtis L Brown Jr Fld,Elizabethtown,NC,64.2,5006,"100LL,A1+",True,False,False,airport reference point,0,0,2,0
+3W6,Bladenboro,Bladenboro,NC,64.4,2850,,False,False,False,airport reference point,0,1,10,0
+9W9,Clio Crop Care,Clio,SC,65.0,2598,,False,False,False,airport reference point,0,0,0,0
+DPL,Duplin County,Kenansville,NC,65.1,6003,"100LL,A1+",True,False,False,airport reference point,0,0,1,0
+BBP,Marlboro County Jetport/H E Avent Fld,Bennettsville,SC,65.5,5003,"100LL,A",True,False,False,airport reference point,0,0,0,0
+W63,Lake Country Rgnl,Clarksville,VA,66.3,4007,100LL,True,False,True,apron/terminal,0,1,0,1
+N63,Meadow Brook Fld,Walnut Cove,NC,66.8,2725,100LL,True,False,True,apron/terminal,0,2,14,0
+CQW,Cheraw Muni/Lynch Bellinger Fld,Cheraw,SC,67.0,5000,"100LL,A",True,False,False,airport reference point,0,1,0,0
+W78,William M Tuck,South Boston,VA,68.8,4003,100LL,True,False,True,apron/terminal,0,0,0,0
+8A7,Twin Lakes,Mocksville,NC,69.0,2943,100LL,True,False,False,airport reference point,0,0,0,0
+DLC,Dillon County,Dillon,SC,69.3,3000,,False,False,True,apron/terminal,0,1,16,0
+RUQ,Mid-Carolina Rgnl,Salisbury,NC,69.4,5501,"100LL,A1+",True,False,False,airport reference point,0,0,8,0
+ISO,Kinston Rgnl Jetport At Stallings Fld,Kinston,NC,74.5,11498,"100LL,A",True,True,True,apron/terminal,0,0,1,0
+ACZ,Wallace-Pender,Wallace,NC,74.8,4153,"100LL,A1+",True,False,False,airport reference point,0,0,0,0
+N08,Flanagan Fld,Farmville,NC,75.3,2500,,False,False,True,airport reference point,0,0,0,0
+MTV,Blue Ridge,Martinsville,VA,77.2,6077,"100LL,A+",True,False,False,airport reference point,0,1,0,0
+28A,Goose Creek,Indian Trail,NC,77.9,2350,,False,False,False,airport reference point,0,0,0,0
+CXE,Chase City Muni,Chase City,VA,78.0,3400,,False,False,False,airport reference point,0,0,0,0
+UDG,Darlington County,Darlington,SC,78.3,5500,"100LL,A",True,False,True,airport reference point,0,0,0,0
+ETC,Tarboro-Edgecombe,Tarboro,NC,78.7,3999,100LL,True,False,False,airport reference point,0,1,0,0
+PYG,Pageland,Pageland,SC,79.2,3396,100LL,True,False,False,airport reference point,0,0,0,0
+JQF,Concord-Padgett Rgnl,Concord,NC,79.5,7402,"100LL,A,A+",True,True,True,apron/terminal,0,0,100,2
+CPC,Columbus County Rgnl,Whiteville,NC,80.9,5500,"100LL,A1+",True,False,False,airport reference point,0,0,0,0
+EQY,Charlotte/Monroe Exec,Monroe,NC,81.9,7001,"100LL,A1+",True,False,True,apron/terminal,0,0,1,1
+80C,Lone Hickory,Yadkinville,NC,82.5,2000,,False,False,False,airport reference point,0,0,0,0
+AVC,Mecklenburg-Brunswick Rgnl,South Hill,VA,83.6,5002,"100LL,A",True,False,False,airport reference point,0,0,0,0
+PGV,Pitt-Greenville,Greenville,NC,83.9,7175,"100LL,A",True,True,True,apron/terminal,2,1,6,0
+2Q0,Flying W,Hartsville,SC,84.1,1606,,False,False,False,airport reference point,0,0,0,0
+IXA,Halifax/Northampton Rgnl,Roanoke Rapids,NC,84.2,5500,"100LL,A1+",True,False,True,apron/terminal,0,0,0,0
+MAO,Marion County,Marion,SC,84.9,4505,"100LL,A",True,False,True,apron/terminal,0,1,4,0
+05N,South Oaks Aerodrome,Winterville,NC,85.5,1850,,False,False,False,airport reference point,0,0,1,0
+OAJ,Albert J Ellis,Jacksonville,NC,85.9,7100,"100LL,A",True,True,True,apron/terminal,1,0,0,0
+HVS,Hartsville Rgnl,Hartsville,SC,86.7,5000,"100LL,A",True,False,True,apron/terminal,0,0,0,0
+14A,Lake Norman Airpark,Mooresville,NC,87.8,3147,100LL,True,False,False,airport reference point,0,0,12,1
+6J7,Branhams,Darlington,SC,88.1,3200,,False,False,False,airport reference point,0,0,1,0
+MWK,Mount Airy/Surry County,Mount Airy,NC,88.1,5500,"100LL,A,A1+",True,False,False,airport reference point,0,2,1,0
+FLO,Florence Rgnl,Florence,SC,89.3,6502,"100LL,A",True,True,True,apron/terminal,1,0,0,1
+5J9,Twin City,Loris,SC,90.5,3694,,False,False,True,apron/terminal,0,0,1,0
+N22,Sky Manor,Jacksonville,NC,91.0,3610,,False,False,False,airport reference point,0,0,0,0
+SVH,Statesville Rgnl,Statesville,NC,91.0,7003,"100LL,A,A1+",True,False,False,airport reference point,0,0,0,0
+N52,Jaars-Townsend,Waxhaw,NC,91.6,3309,,False,False,False,airport reference point,0,0,0,0
+ZEF,Elkin Muni,Elkin,NC,92.0,4001,"100LL,A1+",True,False,False,airport reference point,0,1,0,0
+CLT,Charlotte/Douglas Intl,Charlotte,NC,93.2,10000,"100LL,A,A++",True,True,False,airport reference point,0,7,76,0
+78A,Swan Creek,Jonesville,NC,93.6,2600,,False,False,False,airport reference point,0,0,0,0
+0V4,Brookneal/Campbell County,Brookneal,VA,93.7,3798,100LL,True,False,False,airport reference point,0,0,0,0
+W31,Lunenburg County,Kenbridge,VA,93.9,3000,100LL,True,False,True,apron/terminal,0,0,0,0
+W91,Smith Mountain Lake,Moneta,VA,94.6,3058,100LL,True,False,True,apron/terminal,0,0,2,0
+T73,Kirk Air Base,Lancaster,SC,94.9,2600,100LL,True,False,False,airport reference point,0,0,0,0
+MCZ,Martin County,Williamston,NC,95.2,5000,"100LL,A1",True,False,False,airport reference point,0,0,0,0
+LVL,Brunswick County,Lawrenceville,VA,95.6,3020,,False,False,True,apron/terminal,0,0,0,0
+58J,Huggins Meml,Timmonsville,SC,95.8,3090,,False,False,False,airport reference point,0,1,6,0
+52J,Lee County/Butters Fld,Bishopville,SC,97.8,3200,100LL,True,False,False,airport reference point,0,0,6,0
+ILM,Wilmington Intl,Wilmington,NC,98.4,8016,"100LL,A,A+",True,True,True,apron/terminal,10,0,4,3
+N92,Laneys,Maiden,NC,98.4,2400,,False,False,False,airport reference point,0,0,0,0
+OCW,Washington-Warren,Washington,NC,100.2,5001,"100LL,A1+",True,False,False,airport reference point,0,1,11,0
+LKR,Lancaster County-Mc Whirter Fld,Lancaster,SC,100.4,6004,"100LL,A",True,False,False,airport reference point,0,0,0,0
+IPJ,Lincoln County Rgnl,Lincolnton,NC,100.8,5700,"100LL,A1+",True,False,True,apron/terminal,0,0,0,0
+W90,New London,Forest,VA,102.1,3164,,False,False,False,airport reference point,0,1,0,0
+UZA,Rock Hill/York County/Bryant Fld,Rock Hill,SC,102.3,5500,"100LL,A",True,False,True,apron/terminal,0,0,7,1
+EMV,Emporia-Greensville Rgnl,Emporia,VA,102.7,5010,"100LL,A",True,False,True,apron/terminal,0,0,0,0
+AKH,Gastonia Muni,Gastonia,NC,102.8,3769,"100LL,A1+",True,False,True,apron/terminal,0,0,8,1
+ASJ,Tri-County At Henry Joyner Fld,Ahoskie,NC,103.2,4501,"100LL,A1+",True,False,False,airport reference point,0,0,0,0
+NC2,Taylorsville,Taylorsville,NC,104.2,2400,,False,False,False,airport reference point,0,0,12,0
+UKF,Wilkes County,North Wilkesboro,NC,104.5,6201,"100LL,A1+",True,False,True,apron/terminal,0,0,0,0
+LYH,Lynchburg Rgnl/Preston Glenn Fld,Lynchburg,VA,104.8,7100,"100LL,A",True,True,True,apron/terminal,0,6,15,0
+HYW,Conway-Horry County,Conway,SC,105.3,4401,"100LL,A,A+",True,False,True,apron/terminal,0,2,1,0
+EWN,Coastal Carolina Rgnl,New Bern,NC,105.4,6452,"100LL,A",True,True,True,apron/terminal,1,20,6,1
+BKT,Allan C Perkinson/Blackstone Aaf,Blackstone,VA,105.4,5333,"100LL,A",True,False,False,airport reference point,0,0,2,0
+60J,Odell Williamson Muni,Ocean Isle Beach,NC,105.7,4198,100LL,True,False,True,apron/terminal,0,19,6,1
+CDN,Woodward Fld,Camden,SC,106.2,5000,"100LL,A",True,False,True,apron/terminal,1,0,1,0
+W81,Crewe Muni,Crewe,VA,107.5,3300,100LL,True,False,False,airport reference point,0,0,0,0
+W24,Falwell,Lynchburg,VA,107.8,2932,100LL,True,False,True,apron/terminal,0,1,3,0
+CRE,Grand Strand,North Myrtle Beach,SC,107.9,5997,"100LL,A",True,False,False,airport reference point,0,4,53,2
+51J,Lake City Muni/Cj Evans Fld,Lake City,SC,108.9,3700,,False,False,True,apron/terminal,1,0,4,1
+HLX,Twin County,Galax Hillsville,VA,109.6,4151,"100LL,A+",True,False,False,airport reference point,0,0,0,0
+E40,Wilson'S,Hickory,NC,110.2,2175,,False,False,False,airport reference point,0,0,0,0
+FVX,Farmville Rgnl,Farmville,VA,111.3,4400,"100LL,A",True,False,True,apron/terminal,0,0,0,0
+SUT,Cape Fear Rgnl Jetport/Howie Franklin Fld,Oak Island,NC,111.4,5505,"100LL,A1+",True,False,True,apron/terminal,0,2,12,0
+HKY,Hickory Rgnl,Hickory,NC,112.0,6401,"100LL,A1+",True,False,True,apron/terminal,2,0,6,0
+ROA,Roanoke/Blacksburg Rgnl (Woodrum Fld),Roanoke,VA,112.8,6800,"100LL,A",True,True,False,airport reference point,0,3,16,1
+DCM,Chester Catawba Rgnl,Chester,SC,113.3,5000,"100LL,A",True,False,True,airport reference point,1,0,0,0
+SMS,Sumter,Sumter,SC,113.8,5501,"100LL,A",True,False,False,airport reference point,0,0,0,0
+MYR,Myrtle Beach Intl,Myrtle Beach,SC,114.6,9503,"100LL,A",True,True,True,apron/terminal,14,29,62,8
+PMZ,Plymouth Muni,Plymouth,NC,115.1,5500,"100LL,A1+",True,False,True,apron/terminal,0,0,1,0
+BCB,Virginia Tech/Montgomery Exec,Blacksburg,VA,116.4,5501,"100LL,A+",True,False,True,apron/terminal,0,2,34,0
+CKI,Williamsburg Rgnl,Kingstree,SC,118.0,5000,100LL,True,False,False,airport reference point,0,0,0,0
+7NC,Donald'S Air Park Inc,Plymouth,NC,118.9,4195,,False,False,False,airport reference point,0,0,0,0

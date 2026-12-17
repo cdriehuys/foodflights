@@ -1,0 +1,83 @@
+# FoodFlights
+
+A personal, self-hosted web tool for finding US airports with food on the field or a short walk from the ramp, and keeping track of where I've been.
+
+Status: concept and data experiment only. No app code or frameworks chosen yet.
+
+## Why self-hosted works
+
+The airport and restaurant data are both open and downloadable, and their licenses allow storing them. Crowd-sourced aviation sites (AirNav, AOPA's directory, ForeFlight/Garmin, "$100 hamburger" sites) know more about specific places, but they offer no open API or bulk license. They stay references to check by hand, and my own notes fill the gap.
+
+## Decisions
+
+| Topic | Decision |
+|---|---|
+| Users | Just me. No accounts or login system |
+| Geography | US only |
+| Home base | KTTA (Raleigh Exec Jetport, Sanford NC) |
+| Default range | ~100 nm |
+| Aircraft | Light single (C172/PA-28): ≥ 2,000 ft paved or good turf, 100LL preferred |
+| Filters | Radius from home, runway length/surface, fuel, restaurant hours |
+| Devices | Phone (day-of) and desktop (planning); personal data syncs between them |
+| Hosting | Existing home Kubernetes cluster, reached only over Tailscale |
+| Hours | Free sources only: OSM hours where present, otherwise "unknown" with a link out; my notes override |
+| Food types | Fast food hidden by default (a category filter, not deleted from the data) |
+| Corrections | A backend that records my edits: free data has false positives, so I need to fix it myself |
+
+## Data sources
+
+| Need | Source | Notes |
+|---|---|---|
+| Airports, runways, fuel, airline service | FAA NASR (28-day cycle) | Public domain. FAR 139 Class I flags airline airports |
+| Airport boundary, ramp (aprons/terminals) | OpenStreetMap | Only ~43% of nearby airports have a boundary drawn |
+| Restaurants | Overture Maps (main), OpenStreetMap (secondary) | Open licenses; Overture has far more coverage |
+| Hours | OpenStreetMap `opening_hours` + my notes | Usually missing (~8% of places) |
+| Pilot knowledge | My notes | "verified", "closed", "crew car", ramp location, visited dates |
+
+## Architecture shape
+
+1. **Data pipeline.** A scheduled job in the cluster on the FAA's 28-day cycle. It downloads FAA, OSM and Overture data, matches restaurants to airports and classifies each as on-field, walkable (≤ ~800 m from the ramp) or nearby. The output is a small dataset (a few MB) that can be thrown away and rebuilt.
+2. **Front end.** A mobile-friendly map and list with filters. It must work offline: small rural fields often have weak cell signal. The dataset is cached on the phone; note and visit edits are saved locally and sync when back online.
+3. **Backend and personal data store.** A small backend that records my edits, notes and visits in one database with persistent storage, **backed up**. It's the only part that can't be regenerated, so it's kept separate from the pipeline output. Edits I need to make:
+   - mark a place as nonexistent, closed or not worth it (hidden from then on)
+   - add a place the data missed
+   - fix a classification (e.g. walkable → on-field) or a category
+   - mark the ramp location for airports with no OSM boundary
+
+   **Edits must survive the 28-day rebuild.** Each edit is stored against the source's ID (Overture or OSM), with name and location as a fallback, since source IDs can change between releases. The pipeline applies my edits after each rebuild, and flags any edit that no longer matches a place.
+4. **Access.** Reachable only on the tailnet, using Tailscale's HTTPS certificates. HTTPS is required for offline caching in the browser.
+
+## Data-quality experiment (December 2026)
+
+See [experiments/data-quality/](experiments/data-quality/README.md) for method, scripts, results and a map.
+
+- The test airports came out as expected: KTTA and KCTZ have no food; KMTV and 60J do.
+- 25 of 84 non-airline airports within 120 nm that meet the aircraft defaults have food on-field or walkable.
+- Overture supplies most of the restaurants. OSM boundaries are often missing, which makes "on-field" detection unreliable without a fallback.
+- Airline airports (RDU, ILM, MYR) need excluding or marking: their terminal food is behind security.
+- My review: overall results look reasonable, with some false positives (e.g. "Aviator Brewing Company" at 5W5 doesn't appear to exist). Fast food isn't interesting to me. Both led to the corrections backend and the fast-food filter above.
+
+## Later ideas
+
+- Import a logbook (ForeFlight / MyFlightbook CSV) to mark visited airports automatically
+- Walking distance along real paths instead of straight-line distance
+- Suggestions: unvisited, within range, good food
+
+## Decisions after the experiment
+
+- **Airport data:** FAA data looks solid on review. How many restaurants the open data misses will show up through use, as I add missing places.
+- **Airports with no OSM boundary:** default to a radius around the FAA reference point. This will be the most common thing I correct, so it must be quick:
+  - reclassifying a place (walkable ↔ on-field) is a one-tap edit
+  - marking an airport's ramp once reclassifies all of its places
+- **Hosting:** the only requirement is a container image.
+- **Stack (recommended, not yet confirmed): Python + Django**, for both the pipeline and the app:
+  - The pipeline is the hardest part, and it's geodata work (DuckDB on Overture's files, polygon tests, matching places). Python's tools for that are the most mature, and the experiment already works in Python.
+  - The Django admin is close to a free corrections interface for editing places, notes and visits.
+  - Go's advantages (one binary, concurrency) matter little for a one-user app, and DuckDB from Go needs C bindings, which undercuts the single static binary.
+  - One image serves both roles: the web app, and the pipeline as a management command run by a scheduled Kubernetes job.
+
+## Next steps
+
+- Sketch the data model: airports, places, classifications, edits, notes, visits
+- Turn the experiment into the pipeline command
+- Build the mobile-friendly map/list front end with offline support
