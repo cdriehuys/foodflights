@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "django.contrib.postgres",
     "accounts",
     "airports",
+    "places",
 ]
 
 MIDDLEWARE = [
