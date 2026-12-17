@@ -2,7 +2,7 @@
 
 A personal, self-hosted web tool for finding US airports with food on the field or a short walk from the ramp, and keeping track of where I've been.
 
-Status: early development. A Django project scaffold with a custom user model; no app features yet. See [Development](#development).
+Status: early development. A Django project with a custom user model and airport/runway models; no app features yet. See [Development](#development).
 
 ## Why self-hosted works
 
@@ -93,9 +93,11 @@ uv run python manage.py createsuperuser
 uv run python manage.py runserver
 ```
 
-The admin is at <http://localhost:8000/admin/>.
+The admin is at <http://localhost:8000/admin/>. To debug the server, run the **Django: runserver** configuration from VS Code's Run and Debug view.
 
 - `src/`: the Django code. `manage.py` is at the root and adds `src/` to the import path.
 - `src/config/`: Django settings and URLs. Settings come from environment variables: `DATABASE_URL` and `DJANGO_DEBUG` (the devcontainer sets both), plus `DJANGO_SECRET_KEY` and `DJANGO_ALLOWED_HOSTS`, which are required when debug is off.
 - `src/accounts/`: the custom user model (`accounts.User`, set as `AUTH_USER_MODEL`).
+- `src/airports/`: airports and runways from FAA NASR, with OpenStreetMap boundary and ramp geometry.
+- Run tests with `uv run pytest`. They use the devcontainer's PostGIS database, where pytest-django creates a separate test database.
 - Lint and format with `uv run ruff check .` and `uv run ruff format .`.
