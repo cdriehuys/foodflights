@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     "places",
     "personal",
     "pipeline",
+    "web",
 ]
 
 MIDDLEWARE = [
@@ -63,6 +64,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.auth.middleware.LoginRequiredMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -104,6 +106,9 @@ DATABASES = {
 
 AUTH_USER_MODEL = "accounts.User"
 
+# Every page needs a login, through the admin's login page.
+LOGIN_URL = "admin:login"
+
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
@@ -139,6 +144,16 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = "static/"
+
+
+# Front end
+
+# The home airport (FAA ident as stored, without the K): the map centres on it and
+# distances are measured from it.
+HOME_AIRPORT = "TTA"
+
+# Where maps start when there's no airport to centre on (lon, lat): KFFA (First Flight).
+DEFAULT_MAP_CENTRE = (-75.6716, 36.0176)
 
 
 # Data pipeline

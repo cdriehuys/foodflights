@@ -1,0 +1,22 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FoodFlights{% endblock %}</title>
+  {% block head %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'web/site.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="topbar">
+    <a class="brand" href="{% url 'web:map' %}">FoodFlights</a>
+    <nav>
+      {% url 'web:map' as map_url %}{% url 'web:list' as list_url %}
+      <a href="{{ map_url }}"{% if request.path == map_url %} aria-current="page"{% endif %}>Map</a>
+      <a href="{{ list_url }}"{% if request.path == list_url %} aria-current="page"{% endif %}>List</a>
+    </nav>
+  </header>
+  {% block content %}{% endblock %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

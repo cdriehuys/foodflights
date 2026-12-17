@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import admin
 from django.contrib.gis.admin import GISModelAdmin
 
@@ -6,8 +7,7 @@ from places.models import Place
 from .models import Airport, Runway
 
 MAP_ZOOM = 14  # shows a small airport and its surroundings
-# Where empty maps start when there's no airport to centre on: KFFA (First Flight)
-DEFAULT_MAP_CENTRE = (-75.6716, 36.0176)
+DEFAULT_MAP_CENTRE = settings.DEFAULT_MAP_CENTRE
 
 
 class MapAdmin(GISModelAdmin):

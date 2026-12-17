@@ -1,0 +1,13 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block title %}Map · FoodFlights{% endblock %}
+{% block head %}{% include "web/_leaflet.html" %}{% endblock %}
+{% block body_class %}full{% endblock %}
+{% block content %}
+<main id="map" class="map"></main>
+{{ map_options|json_script:"map-options" }}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'web/common.js' %}"></script>
+<script src="{% static 'web/map.js' %}"></script>
+{% endblock %}

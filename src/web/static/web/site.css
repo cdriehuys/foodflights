@@ -1,0 +1,65 @@
+:root {
+  --on-field: #2e7d32;
+  --walkable: #f9a825;
+  --airline: #616161;
+  --muted: #5f6368;
+  --border: #e0e0e0;
+  font: 15px/1.45 system-ui, sans-serif;
+  color: #202124;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #1565c0; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 12px; height: 48px; background: #12263a; color: #fff;
+}
+.topbar a { color: #fff; text-decoration: none; }
+.topbar .brand { font-weight: 700; }
+.topbar nav a { margin-left: 16px; padding: 4px 0; }
+.topbar nav a[aria-current="page"] { border-bottom: 2px solid #fff; }
+
+/* Full-screen map under the top bar */
+body.full { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.map { flex: 1; }
+
+.page { max-width: 960px; margin: 0 auto; padding: 12px 16px 32px; }
+h1 { font-size: 1.5rem; margin: 8px 0; }
+h1 .subtitle { font-weight: 400; }
+h2 { font-size: 1.15rem; margin: 24px 0 8px; }
+.muted { color: var(--muted); }
+.warning { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 8px 12px; }
+
+.badge {
+  display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 0.8rem;
+  font-weight: 600; color: #fff; white-space: nowrap;
+}
+.badge.on_field { background: var(--on-field); }
+.badge.walkable { background: var(--walkable); color: #202124; }
+.badge.airline { background: var(--airline); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 0.85rem; color: var(--muted); }
+.num { text-align: right; white-space: nowrap; }
+
+/* The airport list becomes cards on narrow screens */
+@media (max-width: 640px) {
+  table.airports thead { display: none; }
+  table.airports, table.airports tbody, table.airports tr, table.airports td { display: block; }
+  table.airports tr { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  table.airports td { border: 0; padding: 1px 0; text-align: left; }
+}
+
+.detail-map { height: 300px; border-radius: 6px; margin: 12px 0; }
+
+.places { list-style: none; padding: 0; margin: 0; }
+.places li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.place-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+
+/* Map controls */
+.legend { background: #fff; padding: 8px 10px; border-radius: 6px; line-height: 1.6; box-shadow: 0 1px 4px rgb(0 0 0 / 0.3); }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.popup-warning { font-style: italic; margin-top: 4px; }

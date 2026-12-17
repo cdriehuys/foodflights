@@ -1,0 +1,66 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block title %}{{ airport.ident }} · FoodFlights{% endblock %}
+{% block head %}{% include "web/_leaflet.html" %}{% endblock %}
+{% block content %}
+<main class="page">
+  <h1>{{ airport.ident }} <span class="subtitle">{{ airport.name }}</span></h1>
+  <p class="muted">
+    {{ airport.city }}{% if airport.city and airport.state %}, {% endif %}{{ airport.state }}
+    {% if airport.distance_nm is not None %}· {{ airport.distance_nm|floatformat:0 }} nm from home{% endif %}
+    · Fuel: {{ airport.fuel_types|join:", "|default:"none listed" }}
+  </p>
+  {% if airport.has_airline_service %}
+  <p class="warning">Airline airport: terminal food is likely behind security.</p>
+  {% endif %}
+
+  <div id="detail-map" class="detail-map"></div>
+  {{ map_data|json_script:"detail-map-data" }}
+
+  <h2>Food</h2>
+  {% if places %}
+  <ul class="places">
+    {% for p in places %}
+    <li>
+      <div class="place-head">
+        <b>{{ p.name }}</b>
+        <span class="badge {{ p.effective_classification }}">{% if p.effective_classification == "on_field" %}On-field{% else %}Walkable{% endif %}</span>
+      </div>
+      <div class="muted">
+        {{ p.effective_category|default:"Uncategorised" }}{% if p.ramp_distance_m is not None %} · {{ p.ramp_distance_m }} m from the ramp{% endif %}
+      </div>
+      <div>
+        {% if p.opening_hours %}Hours: {{ p.opening_hours }}
+        {% else %}Hours unknown · <a href="{{ p.link_out }}" target="_blank" rel="noopener noreferrer">look up</a>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No food on the field or a walk from the ramp.</p>
+  {% endif %}
+
+  <h2>Runways</h2>
+  {% if runways %}
+  <table class="runways">
+    <thead><tr><th>Runway</th><th class="num">Length</th><th>Surface</th><th>Condition</th></tr></thead>
+    <tbody>
+      {% for r in runways %}
+      <tr>
+        <td>{{ r.ident }}</td>
+        <td class="num">{% if r.length_ft %}{{ r.length_ft }} ft{% endif %}</td>
+        <td>{{ r.surface }}</td>
+        <td>{{ r.condition }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No runways listed.</p>
+  {% endif %}
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'web/common.js' %}"></script>
+<script src="{% static 'web/detail.js' %}"></script>
+{% endblock %}

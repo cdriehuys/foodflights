@@ -1,0 +1,29 @@
+{% extends "web/base.html" %}
+{% block title %}List · FoodFlights{% endblock %}
+{% block content %}
+<main class="page">
+  <h1>Airports with food</h1>
+  <p class="muted">{{ airports|length }} airport{{ airports|length|pluralize }} with food on the field or a walk from the ramp, nearest first. Fast food isn't counted.</p>
+  <table class="airports">
+    <thead>
+      <tr><th>Airport</th><th>Location</th><th class="num">Distance</th><th>Food</th></tr>
+    </thead>
+    <tbody>
+      {% for a in airports %}
+      <tr>
+        <td><a href="{% url 'web:airport_detail' a.ident %}"><b>{{ a.ident }}</b> {{ a.name }}</a></td>
+        <td>{{ a.city }}{% if a.city and a.state %}, {% endif %}{{ a.state }}</td>
+        <td class="num">{% if a.distance_nm is not None %}{{ a.distance_nm|floatformat:0 }} nm{% endif %}</td>
+        <td>
+          <span class="badge {{ a.best }}">{% if a.best == "on_field" %}On-field{% else %}Walkable{% endif %}</span>
+          {% if a.on_field_count %}{{ a.on_field_count }} on-field{% endif %}{% if a.on_field_count and a.walkable_count %} · {% endif %}{% if a.walkable_count %}{{ a.walkable_count }} walkable{% endif %}
+          {% if a.has_airline_service %}<span class="badge airline" title="Terminal food is likely behind security">Airline</span>{% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">No airports with food.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</main>
+{% endblock %}

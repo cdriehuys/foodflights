@@ -2,7 +2,7 @@
 
 A personal, self-hosted web tool for finding US airports with food on the field or a short walk from the ramp, and keeping track of where I've been.
 
-Status: early development. A Django project with a custom user model the data models (airports, places, and my notes, visits and corrections), and the start of the data pipeline (FAA airports and runways, OSM boundaries and ramps, restaurants from Overture and OSM, classified as on-field, walkable or nearby); no app features yet. See [Development](#development).
+Status: early development. A Django project with a custom user model, the data models (airports, places, and my notes, visits and corrections), the data pipeline (FAA airports and runways, OSM boundaries and ramps, restaurants from Overture and OSM, classified as on-field, walkable or nearby), and a first front end: a map, a list and airport pages, without filters yet. See [Development](#development).
 
 ## Why self-hosted works
 
@@ -94,7 +94,7 @@ uv run python manage.py createsuperuser
 uv run python manage.py runserver
 ```
 
-The admin is at <http://localhost:8000/admin/>. To debug the server, run the **Django: runserver** configuration from VS Code's Run and Debug view.
+The app is at <http://localhost:8000/> and the admin at <http://localhost:8000/admin/>; both use the superuser's login. To debug the server, run the **Django: runserver** configuration from VS Code's Run and Debug view.
 
 - `src/`: the Django code. `manage.py` is at the root and adds `src/` to the import path.
 - `src/config/`: Django settings and URLs. Settings come from environment variables: `DATABASE_URL` and `DJANGO_DEBUG` (the devcontainer sets both), plus `DJANGO_SECRET_KEY` and `DJANGO_ALLOWED_HOSTS`, which are required when debug is off. `OVERPASS_URL` picks another Overpass API instance, and `OVERTURE_MEMORY_LIMIT` (default `3GB`) caps DuckDB's memory when reading Overture.
@@ -102,6 +102,10 @@ The admin is at <http://localhost:8000/admin/>. To debug the server, run the **D
 - `src/airports/`: airports and runways from FAA NASR, with OpenStreetMap boundary and ramp geometry.
 - `src/places/`: food places from Overture and OpenStreetMap, each matched to one airport and classified as on-field, walkable or nearby. `Place.objects.with_corrections()` adds my corrections (`effective_classification`, `effective_category`, `effective_is_fast_food`, `hidden_reason`), and `Place.objects.shown()` also leaves out hidden places.
 - `src/personal/`: my notes, visits and corrections. They refer to airports by FAA site number and to places by source IDs, name and location, so they survive the pipeline rebuilding airports and places. References that no longer match a place show under the admin's **Unmatched** filter. Saving a ramp mark reclassifies that airport's places, and saving an added place updates its place row, straight away.
+- `src/web/`: the front end, server-rendered pages with Leaflet (vendored under `static/web/vendor/`) and OpenStreetMap tiles. Every page needs a login, through the admin's login page. Until there are filters, food means a shown place (corrections applied) that is on-field or walkable and isn't fast food; `web/queries.py` holds these rules. Airports with no food are left out.
+  - `/`: a map of airports with food, coloured by the best class of food, with airline airports outlined. Centred on `HOME_AIRPORT` (setting), with the ~100 nm default range drawn. It loads its data from `/airports.json`.
+  - `/list/`: the same airports, nearest to `HOME_AIRPORT` first.
+  - `/airports/<ident>/`: an airport's food (class, category, distance from the ramp, OSM hours or "Hours unknown" with a Google Maps link), runways, fuel, a warning on airline airports, and a map with the OSM boundary and ramp.
 - `src/pipeline/`: the data pipeline. `manage.py rebuild` runs its steps in order; `--only STEP` runs one.
   - `faa`: downloads the current FAA NASR cycle and replaces airports and runways with all public-use, open US airports, keeping each airport's row (by FAA site number). `--cycle YYYY-MM-DD` picks another cycle and `--faa-zip PATH` loads a downloaded `*_APT_CSV.zip`.
   - `osm`: sets each airport's boundary (OSM aerodrome polygon) and ramp (aprons inside it) from Overture Maps' base theme, read with DuckDB from Overture's S3 bucket. See [ADR 0004](docs/decisions/0004-use-overture-for-osm-airport-data.md). `--overture-release` picks a release other than the latest. Takes a few minutes. Airports with no boundary use a circle of `ON_FIELD_FALLBACK_M` (setting) around the reference point instead.
