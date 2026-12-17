@@ -9,7 +9,9 @@ import duckdb
 
 release, out = sys.argv[1], sys.argv[2]
 c = duckdb.connect()
-c.sql("INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial; SET s3_region='us-west-2';")
+c.sql(
+    "INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial; SET s3_region='us-west-2';"
+)
 c.sql(f"""COPY (SELECT id, names.primary AS name, ST_X(geometry) lon, ST_Y(geometry) lat, basic_category,
   array_to_string(taxonomy.hierarchy, '>') hierarchy, confidence, operating_status
 FROM read_parquet('s3://overturemaps-us-west-2/release/{release}/theme=places/type=place/*')

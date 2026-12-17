@@ -65,7 +65,9 @@ def load_faa(data_dir):
     with open(f"{data_dir}/faa/x/APT_RWY.csv", encoding="latin-1") as f:
         for r in csv.DictReader(f):
             if r["SITE_NO"] in base and r["RWY_LEN"]:
-                base[r["SITE_NO"]]["runways"].append((int(r["RWY_LEN"]), r["SURFACE_TYPE_CODE"]))
+                base[r["SITE_NO"]]["runways"].append(
+                    (int(r["RWY_LEN"]), r["SURFACE_TYPE_CODE"])
+                )
     home = next(a for a in base.values() if a["id"] == HOME)
     out = []
     for a in base.values():
@@ -123,7 +125,9 @@ def load_osm(data_dir):
         if not pt:
             continue
         if t.get("aeroway") == "aerodrome":
-            aerodromes.append({"tags": t, "poly": osm_polygon(el), "lat": pt[0], "lon": pt[1]})
+            aerodromes.append(
+                {"tags": t, "poly": osm_polygon(el), "lat": pt[0], "lon": pt[1]}
+            )
         elif t.get("aeroway") in ("apron", "terminal"):
             ramps.append({"kind": t["aeroway"], "lat": pt[0], "lon": pt[1]})
         elif t.get("amenity") in FOOD_OSM:
@@ -167,7 +171,10 @@ def match_aerodrome(apt, aerodromes):
         t = a["tags"]
         if ids & {t.get("faa"), t.get("icao"), t.get("ref"), t.get("faa_lid")}:
             return a
-    best = min(aerodromes, key=lambda a: meters_between(apt["lat"], apt["lon"], a["lat"], a["lon"]))
+    best = min(
+        aerodromes,
+        key=lambda a: meters_between(apt["lat"], apt["lon"], a["lat"], a["lon"]),
+    )
     if meters_between(apt["lat"], apt["lon"], best["lat"], best["lon"]) < 2500:
         return best
     return None
@@ -215,7 +222,8 @@ def classify(apt, osm_aero, ramps, places):
                 if (
                     norm(m["name"])
                     and norm(m["name"]) == norm(h["name"])
-                    and meters_between(m["lat"], m["lon"], h["lat"], h["lon"]) < DEDUPE_M
+                    and meters_between(m["lat"], m["lon"], h["lat"], h["lon"])
+                    < DEDUPE_M
                 )
                 or meters_between(m["lat"], m["lon"], h["lat"], h["lon"]) < 15
             ),
@@ -242,7 +250,8 @@ def main(data_dir, out_dir):
         good = [
             h
             for h in hits
-            if "osm" in h["sources"] or (h["confidence"] or 0) >= OVERTURE_MIN_CONFIDENCE
+            if "osm" in h["sources"]
+            or (h["confidence"] or 0) >= OVERTURE_MIN_CONFIDENCE
         ]
         counts = defaultdict(int)
         for h in good:
