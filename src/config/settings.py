@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "airports",
     "places",
     "personal",
+    "pipeline",
 ]
 
 MIDDLEWARE = [

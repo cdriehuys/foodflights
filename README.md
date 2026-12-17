@@ -2,7 +2,7 @@
 
 A personal, self-hosted web tool for finding US airports with food on the field or a short walk from the ramp, and keeping track of where I've been.
 
-Status: early development. A Django project with a custom user model and the data models (airports, places, and my notes, visits and corrections); no app features yet. See [Development](#development).
+Status: early development. A Django project with a custom user model the data models (airports, places, and my notes, visits and corrections), and the start of the data pipeline (FAA airports and runways); no app features yet. See [Development](#development).
 
 ## Why self-hosted works
 
@@ -89,6 +89,7 @@ Open the repo in its devcontainer. It runs two containers: the app container wit
 
 ```sh
 uv run python manage.py migrate
+uv run python manage.py rebuild   # load the data; see src/pipeline/ below
 uv run python manage.py createsuperuser
 uv run python manage.py runserver
 ```
@@ -101,5 +102,6 @@ The admin is at <http://localhost:8000/admin/>. To debug the server, run the **D
 - `src/airports/`: airports and runways from FAA NASR, with OpenStreetMap boundary and ramp geometry.
 - `src/places/`: food places from Overture and OpenStreetMap, each matched to one airport and classified as on-field, walkable or nearby.
 - `src/personal/`: my notes, visits and corrections. They refer to airports by FAA site number and to places by source IDs, name and location, so they survive the pipeline rebuilding airports and places.
+- `src/pipeline/`: the data pipeline. `manage.py rebuild` downloads the current FAA NASR cycle and replaces airports and runways with all public-use, open US airports, keeping each airport's row (by FAA site number). `--cycle YYYY-MM-DD` picks another cycle and `--faa-zip PATH` loads a downloaded `*_APT_CSV.zip`.
 - Run tests with `uv run pytest`. They use the devcontainer's PostGIS database, where pytest-django creates a separate test database.
 - Lint and format with `uv run ruff check .` and `uv run ruff format .`.

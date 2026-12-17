@@ -73,6 +73,11 @@ class Runway(models.Model):
         blank=True,
         help_text="Surface type (SURFACE_TYPE_CODE), e.g. ASPH-TURF.",
     )
+    condition = models.CharField(
+        max_length=16,
+        blank=True,
+        help_text="Surface condition (COND), e.g. GOOD or POOR.",
+    )
 
     class Meta:
         ordering = ("airport", "ident")
