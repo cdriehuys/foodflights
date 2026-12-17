@@ -2,7 +2,7 @@
 
 A personal, self-hosted web tool for finding US airports with food on the field or a short walk from the ramp, and keeping track of where I've been.
 
-Status: early development. A Django project with a custom user model, airport/runway models and place models; no app features yet. See [Development](#development).
+Status: early development. A Django project with a custom user model and the data models (airports, places, and my notes, visits and corrections); no app features yet. See [Development](#development).
 
 ## Why self-hosted works
 
@@ -46,7 +46,7 @@ The reasoning behind long-term decisions is recorded in [docs/decisions/](docs/d
    - fix a classification (e.g. walkable → on-field) or a category
    - mark the ramp location for airports with no OSM boundary
 
-   **Edits must survive the 28-day rebuild.** Each edit is stored against the source's ID (Overture or OSM), with name and location as a fallback, since source IDs can change between releases. The pipeline applies my edits after each rebuild, and flags any edit that no longer matches a place.
+   **Edits must survive the 28-day rebuild.** Each edit is stored against the source's ID (Overture or OSM), with name and location as a fallback, since source IDs can change between releases. The pipeline applies my edits after each rebuild, and flags any edit that no longer matches a place. See [ADR 0003](docs/decisions/0003-reference-pipeline-data-by-stable-keys.md).
 4. **Access.** Reachable only on the tailnet, using Tailscale's HTTPS certificates. HTTPS is required for offline caching in the browser.
 
 ## Data-quality experiment (December 2026)
@@ -100,5 +100,6 @@ The admin is at <http://localhost:8000/admin/>. To debug the server, run the **D
 - `src/accounts/`: the custom user model (`accounts.User`, set as `AUTH_USER_MODEL`).
 - `src/airports/`: airports and runways from FAA NASR, with OpenStreetMap boundary and ramp geometry.
 - `src/places/`: food places from Overture and OpenStreetMap, each matched to one airport and classified as on-field, walkable or nearby.
+- `src/personal/`: my notes, visits and corrections. They refer to airports by FAA site number and to places by source IDs, name and location, so they survive the pipeline rebuilding airports and places.
 - Run tests with `uv run pytest`. They use the devcontainer's PostGIS database, where pytest-django creates a separate test database.
 - Lint and format with `uv run ruff check .` and `uv run ruff format .`.

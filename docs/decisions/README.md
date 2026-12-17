@@ -34,3 +34,4 @@ ADRs are records of a decision at a point in time, so once accepted, their body 
 |---|---|---|
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
 | [0002](0002-use-postgresql-with-postgis.md) | Use PostgreSQL with PostGIS | Accepted |
+| [0003](0003-reference-pipeline-data-by-stable-keys.md) | Reference pipeline data by stable keys, not cascading foreign keys | Accepted |
